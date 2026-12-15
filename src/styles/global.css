@@ -26,9 +26,9 @@ button { font: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offset: 4px; }
 
 .announcement {
-  min-height: 34px; padding: 5px 16px; background: #353e27; color: #eee3cf;
+  min-height: 34px; padding: 5px 16px; flex-wrap: wrap; background: #353e27; color: #eee3cf;
   display: flex; align-items: center; justify-content: center; gap: 17px;
-  font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.14em;
+  font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.14em;
   text-transform: uppercase; text-align: center;
 }
 .announcement i { width: 4px; height: 4px; flex: 0 0 4px; border-radius: 50%; background: #c5a46d; }
@@ -79,7 +79,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   gap: 12px; font: italic 0.8125rem "Playfair Display", serif; color: #927348;
 }
 .hero-index b { width: 42px; height: 1px; background: #b9a27c; }
-.hero-index small { font: 0.6875rem "DM Sans", sans-serif; letter-spacing: 0.12em; color: #9d8d77; margin-left: 8px; }
+.hero-index small { font: 0.75rem "DM Sans", sans-serif; letter-spacing: 0.12em; color: #9d8d77; margin-left: 8px; }
 .hero-visual { position: relative; min-height: 565px; overflow: hidden; background: #ad8960; }
 .hero-visual > img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; }
 .hero-visual:after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #1b160f4a, transparent 40%); }
@@ -88,7 +88,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 .round-stamp {
   position: absolute; z-index: 1; top: 35px; right: 34px; width: 100px; height: 100px;
   border: 1px solid #ead8b4; border-radius: 50%; display: grid; place-content: center;
-  text-align: center; color: #fff6e5; font-size: 0.6875rem; letter-spacing: 0.1em;
+  text-align: center; color: #fff6e5; font-size: 0.75rem; letter-spacing: 0.1em;
   line-height: 1.8; transform: rotate(8deg);
 }
 .qualities {
@@ -142,7 +142,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 .product-card:hover .product-image img { transform: scale(1.05); }
 .product-tag {
   position: absolute; top: 13px; left: 13px; background: #f6eddbed; padding: 7px 9px;
-  color: #6b5234; font-size: 0.6875rem; line-height: 1.35; letter-spacing: 0.09em; text-transform: uppercase;
+  color: #6b5234; font-size: 0.75rem; line-height: 1.35; letter-spacing: 0.09em; text-transform: uppercase;
 }
 .product-number { position: absolute; right: 13px; bottom: 9px; color: #fff8e9; font: italic 1.5rem "Playfair Display", serif; text-shadow: 0 2px 7px #0008; }
 .product-details { padding: 19px 17px 21px; }
@@ -167,7 +167,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 .craft-step p { font-size: 0.875rem; line-height: 1.75; color: #84725c; margin: 0; }
 .craft-bottom {
   display: flex; align-items: center; gap: 12px; justify-content: flex-end; margin-top: 29px;
-  color: #88765f; font-size: 0.6875rem; line-height: 1.5; letter-spacing: 0.14em;
+  color: #88765f; font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.14em;
 }
 .craft-bottom b { width: 35px; height: 1px; background: #b58a4e; }
 
@@ -198,7 +198,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 .footer-top > div > a:hover { color: #f4d69c; }
 .footer-bottom {
   border-top: 1px solid #ffffff25; padding-top: 16px; display: flex; justify-content: space-between;
-  gap: 20px; color: #b8b09c; font-size: 0.6875rem; line-height: 1.6; letter-spacing: 0.08em;
+  gap: 20px; color: #b8b09c; font-size: 0.75rem; line-height: 1.6; letter-spacing: 0.08em;
 }
 
 @media (max-width: 1050px) {
@@ -216,7 +216,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 
 @media (max-width: 760px) {
   html { scroll-padding-top: 78px; }
-  .announcement { min-height: 32px; padding: 5px 10px; font-size: 0.625rem; letter-spacing: 0.08em; gap: 8px; }
+  .announcement { min-height: 32px; padding: 5px 10px; flex-wrap: wrap; font-size: 0.75rem; letter-spacing: 0.08em; gap: 8px; }
   .site-header { height: 72px; padding: 0 5%; }
   .brand img { width: 65px; height: 66px; }
   .menu-toggle { display: flex; flex-direction: column; gap: 5px; border: 0; background: none; padding: 10px; }
@@ -237,7 +237,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   .button { font-size: 0.8125rem; padding: 13px 16px; }
   .hero-index { left: 7%; bottom: 21px; }
   .hero-visual { min-height: 360px; }
-  .round-stamp { width: 84px; height: 84px; right: 17px; top: 17px; font-size: 0.625rem; }
+  .round-stamp { width: 84px; height: 84px; right: 17px; top: 17px; font-size: 0.75rem; }
   .photo-note { right: 17px; bottom: 18px; font-size: 1rem; }
   .qualities { grid-template-columns: repeat(2, 1fr); padding: 13px 4%; gap: 5px; }
   .quality { border: 0; justify-content: flex-start; padding: 9px 4px; gap: 9px; }
@@ -258,7 +258,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   .product-details { padding: 15px 13px 17px; }
   .product-details h3 { font-size: 1.125rem; }
   .product-details p { font-size: 0.8125rem; line-height: 1.7; min-height: 88px; }
-  .product-details > a { font-size: 0.6875rem; letter-spacing: 0.04em; }
+  .product-details > a { font-size: 0.75rem; letter-spacing: 0.04em; }
   .product-footnote { font-size: 0.75rem; margin-top: 23px; }
   .craft-heading { grid-template-columns: 1fr; gap: 17px; }
   .craft-heading h2 { font-size: clamp(2.375rem, 8vw, 2.75rem); }
@@ -268,7 +268,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   .craft-step > span { font-size: 2.125rem; }
   .craft-step h3 { font-size: 1.125rem; }
   .craft-step p { font-size: 0.8125rem; line-height: 1.7; }
-  .craft-bottom { font-size: 0.625rem; justify-content: center; gap: 8px; letter-spacing: 0.08em; }
+  .craft-bottom { font-size: 0.75rem; flex-wrap: wrap; justify-content: center; gap: 8px; letter-spacing: 0.08em; }
   .craft-bottom b { width: 22px; flex: 0 0 22px; }
   .manifesto { padding: 64px 7%; }
   .manifesto h2 { font-size: clamp(2.5rem, 8vw, 2.875rem); }
@@ -282,11 +282,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   .footer-top { grid-template-columns: 1fr 1fr; gap: 25px; }
   .footer-brand { grid-column: 1 / -1; }
   .footer-brand p, .footer-top > div > a, .footer-top > div > span { font-size: 0.8125rem; }
-  .footer-bottom { font-size: 0.625rem; flex-direction: column; gap: 8px; }
+  .footer-bottom { font-size: 0.75rem; flex-direction: column; gap: 8px; }
 }
 
 @media (max-width: 420px) {
-  .announcement { font-size: 0.5625rem; letter-spacing: 0.04em; gap: 6px; padding-right: 7px; padding-left: 7px; }
+  .announcement { min-height: auto; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.04em; gap: 6px; padding-right: 7px; padding-left: 7px; }
   .hero h1 { font-size: 3.125rem; }
   .hero-actions { gap: 9px; }
   .hero-actions .button { padding: 12px 13px; font-size: 0.75rem; }
@@ -296,7 +296,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   .product-details { padding: 14px 11px 15px; }
   .product-details h3 { font-size: 1rem; }
   .product-details p { font-size: 0.78125rem; min-height: 104px; }
-  .product-details > a { font-size: 0.65625rem; }
+  .product-details > a { font-size: 0.75rem; }
   .craft-bottom { letter-spacing: 0.045em; }
   .footer-top { gap: 18px; }
 }
