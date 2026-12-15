@@ -1,5 +1,5 @@
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   color: #382719;
   background: #f4eddf;
   font-synthesis: none;
@@ -73,13 +73,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 .button-dark { background: #39432e; color: #f7f0e2; }
 .button-dark:hover { background: #566344; }
 .button-light { border: 1px solid #c6b394; color: #695337; }
-.handwritten { font: 24px Allura, cursive; color: #a48150; margin-top: 27px; }
+.handwritten { font: 24px "Dancing Script", cursive; color: #a48150; margin-top: 27px; }
 .hero-index {
   position: absolute; bottom: 37px; left: 12vw; display: flex; align-items: center;
   gap: 12px; font: italic 0.8125rem "Playfair Display", serif; color: #927348;
 }
 .hero-index b { width: 42px; height: 1px; background: #b9a27c; }
-.hero-index small { font: 0.75rem "DM Sans", sans-serif; letter-spacing: 0.12em; color: #9d8d77; margin-left: 8px; }
+.hero-index small { font: 0.75rem "Be Vietnam Pro", sans-serif; letter-spacing: 0.12em; color: #9d8d77; margin-left: 8px; }
 .hero-visual { position: relative; min-height: 565px; overflow: hidden; background: #ad8960; }
 .hero-visual > img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; }
 .hero-visual:after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #1b160f4a, transparent 40%); }
@@ -123,7 +123,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   font: italic 1.375rem / 1.5 "Playfair Display", serif; color: #6c4c2e;
 }
 .story blockquote small {
-  display: block; margin-top: 9px; color: #9b876e; font: 0.75rem "DM Sans", sans-serif;
+  display: block; margin-top: 9px; color: #9b876e; font: 0.75rem "Be Vietnam Pro", sans-serif;
   letter-spacing: 0.12em; text-transform: uppercase;
 }
 .products { background: #f8f2e7; }
@@ -303,4 +303,121 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Language switcher and themed call actions */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a18c6d;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.language-switch button {
+  border: 0;
+  background: transparent;
+  color: #8d7a62;
+  cursor: pointer;
+  padding: 7px 2px;
+  font: 600 0.75rem "Be Vietnam Pro", sans-serif;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+
+.language-switch button:hover,
+.language-switch button.active {
+  color: #39432e;
+}
+
+.language-switch button.active {
+  box-shadow: inset 0 -1px 0 #b88948;
+}
+
+.header-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.phone-icon {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button .phone-icon {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+}
+
+.product-details > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.product-details > a .phone-icon {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+
+.footer-phone {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-phone .phone-icon {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+
+@media (max-width: 1050px) {
+  .header-right { gap: 14px; }
+}
+
+@media (max-width: 760px) {
+  .site-header { height: 76px; }
+  .header-right { gap: 7px; }
+  .language-switch { gap: 5px; margin-right: 2px; }
+  .language-switch button { padding: 8px 2px; }
+  .header-contact {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #cbb894;
+    border-radius: 50%;
+    color: #596342;
+    background: #f8f2e7;
+  }
+  .header-contact span { display: none; }
+  .header-contact .phone-icon { width: 17px; height: 17px; }
+  .menu-toggle { margin-left: 1px; padding: 10px; }
+  .nav { top: 76px; }
+}
+
+@media (max-width: 420px) {
+  .header-right { gap: 4px; }
+  .language-switch { font-size: 0.75rem; }
+  .language-switch button { font-size: 0.75rem; }
+  .header-contact { width: 38px; height: 38px; }
 }
