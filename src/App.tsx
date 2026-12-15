@@ -23,7 +23,7 @@ const content: Record<Language, {
   call: string;
   hero: {
     eyebrow: string; titleLine: string; titleEmphasis: string; description: string;
-    storyCta: string; handwritten: string; imageAlt: string; photoNote: string; stamp: string;
+    storyCta: string; handwritten: string; imageAlt: string; photoDisclaimer: string; photoNote: string; stamp: string;
   };
   qualities: { title: string; description: string }[];
   story: {
