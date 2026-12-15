@@ -377,10 +377,20 @@ export default function App() {
   const [showMobileOrder, setShowMobileOrder] = useState(false);
 
   useEffect(() => {
-    const updateVisibility = () => setShowMobileOrder(window.scrollY > 300);
+    const updateVisibility = () => {
+      const contactCard = document.querySelector<HTMLElement>('.contact-card');
+      const contactReached = contactCard
+        ? contactCard.getBoundingClientRect().top <= window.innerHeight * 0.58
+        : false;
+      setShowMobileOrder(window.scrollY > 300 && !contactReached);
+    };
     updateVisibility();
     window.addEventListener('scroll', updateVisibility, { passive: true });
-    return () => window.removeEventListener('scroll', updateVisibility);
+    window.addEventListener('resize', updateVisibility);
+    return () => {
+      window.removeEventListener('scroll', updateVisibility);
+      window.removeEventListener('resize', updateVisibility);
+    };
   }, []);
 
   useEffect(() => {
