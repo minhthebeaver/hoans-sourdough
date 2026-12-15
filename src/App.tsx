@@ -23,7 +23,7 @@ const content: Record<Language, {
   call: string;
   hero: {
     eyebrow: string; titleLine: string; titleEmphasis: string; description: string;
-    storyCta: string; handwritten: string; imageAlt: string; photoDisclaimer: string; photoNote: string; stamp: string;
+    storyCta: string; handwritten: string; imageAlt: string; photoNote: string; stamp: string;
   };
   qualities: { title: string; description: string }[];
   story: {
@@ -68,7 +68,6 @@ const content: Record<Language, {
       storyCta: 'Khám phá câu chuyện',
       handwritten: 'Một ổ bánh, thật nhiều tâm ý.',
       imageAlt: 'Ổ bánh mì men tự nhiên với lớp vỏ vàng nâu nướng thủ công',
-      photoDisclaimer: 'ẢNH MINH HOẠ',
       photoNote: 'Vỏ giòn thơm · Ruột mềm dai',
       stamp: 'LÀM BẰNG\nSỰ KIÊN NHẪN',
     },
@@ -146,7 +145,7 @@ const content: Record<Language, {
       descriptionLine1: 'Bánh mì men tự nhiên làm thủ công.',
       descriptionLine2: 'Chậm rãi trong cách làm, trọn vẹn trong hương vị.',
       explore: 'KHÁM PHÁ', storyLink: 'Câu chuyện của Hoan', productsLink: 'Những dòng bánh', craftLink: 'Nghệ thuật làm bánh',
-      contact: 'LIÊN HỆ', orderNote: 'Đặt bánh trực tiếp qua điện thoại.',
+      contact: 'LIÊN HỆ', orderNote: 'Liên hệ đặt bánh.',
       copyright: 'BẢO LƯU MỌI QUYỀN.', tagline: 'LÀM THỦ CÔNG · MEN TỰ NHIÊN · NƯỚNG MỚI',
     },
     accessibility: { brand: 'Hoan Sourdough - Trang chủ', logo: 'Logo Hoan’s Sourdough với chân dung Hoan đeo kính mát', menuOpen: 'Mở danh mục', menuClose: 'Đóng danh mục', language: 'Chọn ngôn ngữ', call: 'Gọi điện cho Hoan' },
@@ -165,7 +164,6 @@ const content: Record<Language, {
       storyCta: 'Discover our story',
       handwritten: 'One loaf, made with heart.',
       imageAlt: 'Handcrafted sourdough loaf with a golden, deeply caramelised crust',
-      photoDisclaimer: 'ILLUSTRATIVE IMAGE',
       photoNote: 'A crisp crust · A tender crumb',
       stamp: 'MADE WITH\nPATIENCE',
     },
@@ -243,7 +241,7 @@ const content: Record<Language, {
       descriptionLine1: 'Handcrafted, naturally leavened bread.',
       descriptionLine2: 'Slow in the making, full of flavour.',
       explore: 'EXPLORE', storyLink: 'Meet Hoan', productsLink: 'Our breads', craftLink: 'The craft',
-      contact: 'CONTACT', orderNote: 'Order directly by phone.',
+      contact: 'CONTACT', orderNote: 'Order by phone.',
       copyright: 'ALL RIGHTS RESERVED.', tagline: 'HANDCRAFTED · NATURAL STARTER · FRESHLY BAKED',
     },
     accessibility: { brand: 'Hoan Sourdough - Home', logo: 'Hoan’s Sourdough logo featuring Hoan in sunglasses', menuOpen: 'Open navigation', menuClose: 'Close navigation', language: 'Choose language', call: 'Call Hoan' },
@@ -378,6 +376,25 @@ export default function App() {
       return 'vi';
     }
   });
+  const [showMobileOrder, setShowMobileOrder] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => setShowMobileOrder(window.scrollY > 300);
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', updateVisibility);
+  }, []);
+
+  useEffect(() => {
+    const isMobile = window.matchMedia('(max-width: 760px)').matches;
+    document.body.style.paddingBottom = isMobile && showMobileOrder
+      ? 'calc(76px + env(safe-area-inset-bottom, 0px))'
+      : '';
+    return () => {
+      document.body.style.paddingBottom = '';
+    };
+  }, [showMobileOrder]);
+
   const t = content[lang];
 
   useEffect(() => {
@@ -442,7 +459,6 @@ export default function App() {
           </div>
           <div className="hero-visual" data-reveal="right">
             <img src="https://images.unsplash.com/photo-1767065887975-a09671b8d683?auto=format&fit=crop&w=1800&q=88" alt={t.hero.imageAlt} />
-            <span className="photo-disclaimer">{t.hero.photoDisclaimer}</span>
             <div className="photo-note">{t.hero.photoNote}</div>
             <div className="round-stamp">{t.hero.stamp.split('\n').map((line, index) => <span key={index}>{line}</span>)}</div>
           </div>
@@ -460,7 +476,6 @@ export default function App() {
         <section className="story section" id="cau-chuyen">
           <div className="story-image-wrap" data-reveal="left">
             <img src="https://images.unsplash.com/photo-1767065887263-875cb23a2339?auto=format&fit=crop&w=1400&q=88" alt={t.story.imageAlt} />
-            <span className="photo-disclaimer">{t.hero.photoDisclaimer}</span>
             <span className="image-caption">{t.story.imageCaption}</span>
           </div>
           <div className="story-content" data-reveal="right">
@@ -567,7 +582,7 @@ export default function App() {
           <span>{t.footer.tagline}</span>
         </div>
       </footer>
-      <nav className="mobile-order-bar" aria-label={lang === 'vi' ? 'Liên hệ đặt bánh nhanh' : 'Quick order contact'}>
+      <nav className={showMobileOrder ? 'mobile-order-bar is-visible' : 'mobile-order-bar'} aria-hidden={!showMobileOrder} aria-label={lang === 'vi' ? 'Liên hệ đặt bánh nhanh' : 'Quick order contact'}>
         <a className="mobile-order-call" href={`tel:${PHONE}`}><PhoneIcon /><span>{t.contact.callCta}</span></a>
         <a className="mobile-order-zalo" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer"><span>{t.contact.mobileZalo}</span><ExternalLinkIcon /></a>
       </nav>
