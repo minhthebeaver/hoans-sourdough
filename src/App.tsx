@@ -440,8 +440,8 @@ export default function App() {
 
         <section className="qualities">
           {t.qualities.map((quality, index) => (
-            <div className="quality" key={quality.title}>
-              <span className="quality-mark" data-reveal="up"><QualityIcon index={index} /></span>
+            <div className="quality" key={quality.title} data-reveal="up">
+              <span className="quality-mark"><QualityIcon index={index} /></span>
               <div><strong>{quality.title}</strong><small>{quality.description}</small></div>
             </div>
           ))}
@@ -507,7 +507,7 @@ export default function App() {
             <h2>{t.manifesto.titleLine}<br />{t.manifesto.titleSecondLine} <em>{t.manifesto.titleEmphasis}</em></h2>
             <div className="manifesto-columns">
               {t.manifesto.values.map((value) => (
-                <p key={value.title}><strong>{value.title}</strong><br />{value.description}</p>
+                <p key={value.title} data-reveal="up"><strong>{value.title}</strong><br />{value.description}</p>
               ))}
             </div>
           </div>
@@ -530,7 +530,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="footer-top">
-          <div className="footer-brand">
+          <div className="footer-brand" data-reveal="up">
             <img src="/images/hoans-logo-mascot.webp" alt={t.accessibility.logo} />
             <p>{t.footer.descriptionLine1}<br />{t.footer.descriptionLine2}</p>
           </div>
