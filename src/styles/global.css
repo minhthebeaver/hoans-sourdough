@@ -58,11 +58,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 }
 .eyebrow:before { content: ""; width: 27px; height: 1px; flex: 0 0 27px; background: #b58a4e; }
 .hero h1 {
-  font: 500 clamp(3.5rem, 5.7vw, 5rem) / 1.03 "Playfair Display", serif;
-  letter-spacing: -0.045em; margin: 25px 0 20px; color: #3a2a1b;
+  font: 500 clamp(4.25rem, 6.1vw, 5.5rem) / 1.02 "Noto Serif Display", serif;
+  letter-spacing: -0.04em;
+  margin: 25px 0 22px;
+  color: #353e27;
+  max-width: 640px;
+  text-wrap: balance;
 }
-.hero h1 em, .story h2 em, .manifesto h2 em { color: #9a7445; font-style: italic; }
-.hero-copy > p { max-width: 430px; font-size: 1rem; line-height: 1.9; color: #7c6b57; }
+.hero h1 em {
+  color: #8a612d;
+  font-style: italic;
+  font-weight: 500;
+}
+.story h2 em, .manifesto h2 em { color: #9a7445; font-style: italic; }
+.hero-copy > p {
+  max-width: 440px;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #684f37;
+}
 .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; margin-top: 29px; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 18px;
@@ -114,8 +128,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 }
 .story-content { max-width: 610px; }
 .story h2, .craft h2, .contact h2 {
-  font: 500 clamp(2.5rem, 4.1vw, 3.5rem) / 1.15 "Playfair Display", serif;
-  letter-spacing: -0.035em; margin: 17px 0 21px;
+  font: 500 clamp(2.5rem, 4.1vw, 3.5rem) / 1.15 "Noto Serif Display", serif;
+  letter-spacing: -0.035em;
+  margin: 17px 0 21px;
 }
 .story-content p { font-size: 1rem; line-height: 1.9; color: #786953; margin: 0 0 14px; }
 .story blockquote {
@@ -130,8 +145,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 .section-heading { text-align: center; max-width: 660px; margin: 0 auto 43px; }
 .section-heading .eyebrow { justify-content: center; }
 .section-heading h2 {
-  font: 500 clamp(2.375rem, 4vw, 3.25rem) / 1.15 "Playfair Display", serif;
-  letter-spacing: -0.035em; margin: 15px 0 11px;
+  font: 500 clamp(2.375rem, 4vw, 3.25rem) / 1.15 "Noto Serif Display", serif;
+  letter-spacing: -0.035em;
+  margin: 15px 0 11px;
 }
 .section-heading > p { font-size: 1rem; line-height: 1.85; color: #84735f; margin: 0; }
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 19px; }
@@ -174,7 +190,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 .manifesto { background: #353e27; color: #f4eddf; text-align: center; padding: 76px 8% 82px; }
 .manifesto .eyebrow { justify-content: center; color: #d4b77d; }
 .manifesto .eyebrow:before { background: #d4b77d; }
-.manifesto h2 { font: 500 clamp(2.5rem, 4.5vw, 3.625rem) / 1.15 "Playfair Display", serif; margin: 17px 0 36px; }
+.manifesto h2 {
+  font: 500 clamp(2.5rem, 4.5vw, 3.625rem) / 1.15 "Noto Serif Display", serif;
+  margin: 17px 0 36px;
+}
 .manifesto h2 em { color: #d0ad71; }
 .manifesto-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; max-width: 900px; margin: auto; }
 .manifesto-columns p { font-size: 0.9375rem; line-height: 1.85; color: #d0c8b5; margin: 0; }
@@ -232,7 +251,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   .header-contact span { font-size: 1rem; margin: 0; }
   .hero { grid-template-columns: 1fr; }
   .hero-copy { padding: 51px 7% 68px; }
-  .hero h1 { font-size: clamp(3.25rem, 10vw, 3.625rem); }
+  .hero h1 {
+    font-size: clamp(3rem, 9.4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    margin: 20px 0 18px;
+  }
   .hero-copy > p { font-size: 1rem; line-height: 1.85; }
   .button { font-size: 0.8125rem; padding: 13px 16px; }
   .hero-index { left: 7%; bottom: 21px; }
@@ -287,7 +311,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 
 @media (max-width: 420px) {
   .announcement { min-height: auto; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.04em; gap: 6px; padding-right: 7px; padding-left: 7px; }
-  .hero h1 { font-size: 3.125rem; }
+  .hero h1 { font-size: clamp(2.875rem, 9vw, 3.25rem); }
   .hero-actions { gap: 9px; }
   .hero-actions .button { padding: 12px 13px; font-size: 0.75rem; }
   .hero-visual { min-height: 300px; }
