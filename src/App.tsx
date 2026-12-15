@@ -1,15 +1,469 @@
-import { useState, type ReactNode } from 'react';
-const PHONE='+84903004854';
-const products=[{name:'Sourdough truyền thống',note:'Vỏ bánh vàng giòn, ruột dai mềm, hương vị chua dịu đặc trưng.',image:'https://images.unsplash.com/photo-1775591648306-9d1889c0b019?auto=format&fit=crop&w=900&q=85',tag:'Kinh điển'},{name:'Sourdough ngũ cốc',note:'Thơm bùi với các loại hạt, thêm kết cấu giòn và vị ngũ cốc tự nhiên.',image:'https://images.unsplash.com/photo-1767065887263-875cb23a2339?auto=format&fit=crop&w=900&q=85',tag:'Đậm vị'},{name:'Việt quất & óc chó',note:'Vị chua ngọt hài hòa của trái cây, kết hợp cùng độ bùi của óc chó.',image:'https://mylluvia.com/cdn/shop/files/CranberryWalnutSourdough.png?v=1766938999&width=900',tag:'Đặc biệt'},{name:'Sourdough nguyên cám',note:'Hương vị đậm đà của ngũ cốc, dành cho người yêu thích bánh mì nguyên bản.',image:'https://images.unsplash.com/photo-1767065888047-b2264073364b?auto=format&fit=crop&w=900&q=85',tag:'Mộc mạc'}];
-const steps=[['01','Chăm men cái','Nuôi dưỡng men tự nhiên mỗi ngày để giữ sức sống và độ ổn định cho từng mẻ bánh.'],['02','Ủ bột chậm','Cho bột thời gian nghỉ và lên men để phát triển hương thơm, vị chua dịu và kết cấu.'],['03','Tạo hình thủ công','Cảm nhận độ đàn hồi của bột, tạo hình từng ổ bánh bằng đôi tay cẩn thận.'],['04','Nướng đúng độ','Canh nhiệt để lớp vỏ lên màu đẹp, giòn thơm và phần ruột giữ được độ ẩm.']];
-function Header(){const[open,setOpen]=useState(false);const close=()=>setOpen(false);return <><div className="announcement">Bánh mì làm thủ công <i/> Men tự nhiên <i/> Nướng mới theo từng mẻ</div><header className="site-header"><a className="brand" href="#trang-chu" onClick={close} aria-label="Hoan’s Sourdough - Trang chủ"><img src="/images/hoans-logo-mascot.webp" alt="Logo Hoan’s Sourdough với chân dung Hoan đeo kính mát"/><span className="brand-copy"><strong>Hoan’s Sourdough</strong><small>BÁNH MÌ MEN TỰ NHIÊN</small></span></a><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label="Mở danh mục" aria-expanded={open}><span/><span/><span/></button><nav className={open?'nav nav-open':'nav'}><a href="#trang-chu" onClick={close}>Trang chủ</a><a href="#cau-chuyen" onClick={close}>Câu chuyện</a><a href="#san-pham" onClick={close}>Sản phẩm</a><a href="#nghe-thuat" onClick={close}>Nghệ thuật làm bánh</a><a href="#lien-he" onClick={close}>Liên hệ</a></nav><a className="header-contact" href={`tel:${PHONE}`}><span>↗</span> +84 903 004 854</a></header></>}
-function Eyebrow({children}:{children:ReactNode}){return <div className="eyebrow">{children}</div>}
-export default function App(){return <><Header/><main>
-<section className="hero" id="trang-chu"><div className="hero-copy"><Eyebrow>Nghệ thuật của sự chậm rãi</Eyebrow><h1>Bánh mì ngon<br/>cần <em>thời gian.</em></h1><p>Từ men tự nhiên, nguyên liệu được chọn lọc và sự kiên nhẫn qua từng công đoạn, Hoan’s tạo nên những ổ bánh thủ công thơm ngon, trọn vị và đầy tâm ý.</p><div className="hero-actions"><a className="button button-dark" href={`tel:${PHONE}`}>Gọi đặt bánh <span>↗</span></a><a className="button button-light" href="#cau-chuyen">Khám phá câu chuyện</a></div><div className="handwritten">Một ổ bánh, thật nhiều tâm ý.</div><div className="hero-index"><span>01</span><b/><span>04</span><small>HOAN’S SOURDOUGH</small></div></div><div className="hero-visual"><img src="https://images.unsplash.com/photo-1767065887975-a09671b8d683?auto=format&fit=crop&w=1800&q=88" alt="Ổ bánh mì men tự nhiên với lớp vỏ vàng nâu nướng thủ công"/><div className="photo-note">Vỏ giòn thơm <span>·</span> Ruột mềm dai</div><div className="round-stamp">LÀM BẰNG<br/>SỰ KIÊN NHẪN</div></div></section>
-<section className="qualities"><div className="quality"><span className="quality-mark">✳</span><div><strong>Men tự nhiên</strong><small>Nuôi dưỡng từ bột, nước và thời gian</small></div></div><div className="quality"><span className="quality-mark">❧</span><div><strong>Nguyên liệu chọn lọc</strong><small>Ít thành phần, chú trọng chất lượng</small></div></div><div className="quality"><span className="quality-mark">♡</span><div><strong>Làm thủ công</strong><small>Chăm chút trong từng công đoạn</small></div></div><div className="quality"><span className="quality-mark">✺</span><div><strong>Nướng theo mẻ nhỏ</strong><small>Ưu tiên độ tươi mới của bánh</small></div></div></section>
-<section className="story section" id="cau-chuyen"><div className="story-image-wrap"><img src="https://images.unsplash.com/photo-1767065887975-a09671b8d683?auto=format&fit=crop&w=1800&q=88" alt="Cận cảnh ổ bánh sourdough thủ công"/><span className="image-caption">TỪ NHỮNG ĐIỀU GIẢN DỊ</span></div><div className="story-content"><Eyebrow>Câu chuyện Hoan’s</Eyebrow><h2>Không chỉ là bánh mì.<br/>Đó là câu chuyện của <em>sự kiên nhẫn.</em></h2><p>Hoan’s Sourdough bắt đầu từ tình yêu dành cho bánh mì thủ công và những điều được làm bằng sự chăm chút. Chúng tôi tin rằng một ổ bánh ngon không đến từ sự vội vàng, mà từ men tự nhiên khỏe mạnh, nguyên liệu tử tế và thời gian vừa đủ.</p><p>Từng mẻ bột được chăm sóc, gấp, ủ và tạo hình cẩn thận. Khi ra lò, lớp vỏ vàng giòn ôm lấy phần ruột bánh mềm dai, với hương thơm mộc mạc rất riêng.</p><blockquote>“Điều đáng quý trong một ổ bánh là hương vị chân thật và tâm ý của người làm.”<small>Triết lý bánh thủ công Hoan’s</small></blockquote></div></section>
-<section className="products section" id="san-pham"><div className="section-heading"><Eyebrow>Từ lò bánh nhà Hoan’s</Eyebrow><h2>Những ổ bánh đặc trưng</h2><p>Mỗi dòng bánh mang một sắc thái riêng — từ vị chua dịu cổ điển đến hương ngũ cốc bùi thơm và vị ngọt tự nhiên của trái cây.</p></div><div className="product-grid">{products.map((p,i)=><article className="product-card" key={p.name}><div className="product-image"><img src={p.image} alt={p.name}/><span className="product-tag">{p.tag}</span><span className="product-number">0{i+1}</span></div><div className="product-details"><h3>{p.name}</h3><p>{p.note}</p><a href={`tel:${PHONE}`}>Tìm hiểu & đặt bánh <span>↗</span></a></div></article>)}</div><p className="product-footnote">Sản phẩm được chuẩn bị theo từng mẻ. Hình ảnh mang tính minh họa; liên hệ Hoan’s để xác nhận mẫu bánh và lịch nướng hiện có.</p></section>
-<section className="craft section" id="nghe-thuat"><div className="craft-heading"><div><Eyebrow>Nghệ thuật làm bánh</Eyebrow><h2>Để thời gian<br/>làm nên hương vị.</h2></div><p>Một ổ sourdough cần nhiều hơn công thức. Đó là sự quan sát, cảm nhận khối bột và kiên nhẫn với từng thay đổi tự nhiên trong quá trình lên men.</p></div><div className="craft-grid">{steps.map(([n,t,d])=><article className="craft-step" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><div className="craft-bottom"><span>CHẬM RÃI TRONG CÁCH LÀM</span><b/><span>TRỌN VẸN TRONG HƯƠNG VỊ</span></div></section>
-<section className="manifesto"><div className="manifesto-inner"><Eyebrow>Điều Hoan’s tin tưởng</Eyebrow><h2>Vị ngon chân thật<br/>đến từ những điều <em>tử tế.</em></h2><div className="manifesto-columns"><p><strong>Tự nhiên & nguyên bản</strong><br/>Trân trọng những thành phần cơ bản và hương vị được tạo nên từ men tự nhiên.</p><p><strong>Thủ công & tỉ mỉ</strong><br/>Mỗi mẻ bánh đều được theo dõi và chăm chút qua từng công đoạn.</p><p><strong>Chia sẻ điều ngon lành</strong><br/>Mong muốn mang đến bàn ăn những ổ bánh thơm ngon, chân thành và đáng nhớ.</p></div></div></section>
-<section className="contact section" id="lien-he"><div className="contact-copy"><Eyebrow>Thưởng thức bánh nhà Hoan’s</Eyebrow><h2>Một ổ bánh ngon,<br/>một niềm vui giản dị.</h2><p>Bánh được chuẩn bị thủ công theo từng mẻ. Hãy liên hệ trực tiếp để được tư vấn về các dòng bánh và thời gian nhận bánh.</p></div><div className="contact-card"><span className="contact-label">LIÊN HỆ ĐẶT BÁNH</span><a className="contact-number" href={`tel:${PHONE}`}>+84 903 004 854</a><a className="button button-dark" href={`tel:${PHONE}`}>Gọi cho Hoan’s <span>↗</span></a><a className="zalo-link" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">Hoặc nhắn tin qua Zalo ↗</a></div></section>
-</main><footer className="footer"><div className="footer-top"><div className="footer-brand"><img src="/images/hoans-logo-mascot.webp" alt="Logo Hoan’s Sourdough với chân dung Hoan đeo kính mát"/><p>Bánh mì men tự nhiên làm thủ công.<br/>Chậm rãi trong cách làm, trọn vẹn trong hương vị.</p></div><div><h4>KHÁM PHÁ</h4><a href="#cau-chuyen">Câu chuyện Hoan’s</a><a href="#san-pham">Những dòng bánh</a><a href="#nghe-thuat">Nghệ thuật làm bánh</a></div><div><h4>LIÊN HỆ</h4><a href={`tel:${PHONE}`}>+84 903 004 854</a><a href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">Zalo Hoan’s</a><span>Đặt bánh trực tiếp qua điện thoại.</span></div></div><div className="footer-bottom"><span>© 2026 HOAN’S SOURDOUGH. BẢO LƯU MỌI QUYỀN.</span><span>LÀM THỦ CÔNG · MEN TỰ NHIÊN · NƯỚNG MỚI</span></div></footer></>}
+import { useEffect, useState, type ReactNode } from 'react';
+
+const PHONE = '+84903004854';
+
+type Language = 'vi' | 'en';
+
+type Product = {
+  name: string;
+  note: string;
+  image: string;
+  tag: string;
+};
+
+type Step = {
+  number: string;
+  title: string;
+  description: string;
+};
+
+const content: Record<Language, {
+  announcement: [string, string, string];
+  nav: { home: string; story: string; products: string; craft: string; contact: string };
+  call: string;
+  hero: {
+    eyebrow: string; titleLine: string; titleEmphasis: string; description: string;
+    storyCta: string; handwritten: string; imageAlt: string; photoNote: string; stamp: string;
+  };
+  qualities: { title: string; description: string }[];
+  story: {
+    eyebrow: string; titleLine: string; titleLead: string; titleEmphasis: string;
+    paragraphs: [string, string]; quote: string; quoteCredit: string; imageAlt: string; imageCaption: string;
+  };
+  products: {
+    eyebrow: string; title: string; introduction: string; items: Product[];
+    cta: string; footnote: string;
+  };
+  craft: {
+    eyebrow: string; titleLine: string; titleSecondLine: string; introduction: string;
+    steps: Step[]; closingLeft: string; closingRight: string;
+  };
+  manifesto: {
+    eyebrow: string; titleLine: string; titleSecondLine: string; titleEmphasis: string;
+    values: { title: string; description: string }[];
+  };
+  contact: {
+    eyebrow: string; titleLine: string; titleSecondLine: string; description: string;
+    label: string; callCta: string; zalo: string;
+  };
+  footer: {
+    descriptionLine1: string; descriptionLine2: string;
+    explore: string; storyLink: string; productsLink: string; craftLink: string;
+    contact: string; orderNote: string; copyright: string; tagline: string;
+  };
+  accessibility: { brand: string; logo: string; menuOpen: string; menuClose: string; language: string; call: string };
+  pageTitle: string;
+  metaDescription: string;
+}> = {
+  vi: {
+    announcement: ['Bánh mì làm thủ công', 'Men tự nhiên', 'Nướng mới theo từng mẻ'],
+    nav: { home: 'Trang chủ', story: 'Câu chuyện', products: 'Sản phẩm', craft: 'Nghệ thuật làm bánh', contact: 'Liên hệ' },
+    call: 'Gọi đặt bánh',
+    hero: {
+      eyebrow: 'Nghệ thuật của sự chậm rãi',
+      titleLine: 'Bánh mì ngon',
+      titleEmphasis: 'cần thời gian.',
+      description: 'Từ men tự nhiên, nguyên liệu được chọn lọc và sự kiên nhẫn qua từng công đoạn, Hoan’s tạo nên những ổ bánh thủ công thơm ngon, trọn vị và đầy tâm ý.',
+      storyCta: 'Khám phá câu chuyện',
+      handwritten: 'Một ổ bánh, thật nhiều tâm ý.',
+      imageAlt: 'Ổ bánh mì men tự nhiên với lớp vỏ vàng nâu nướng thủ công',
+      photoNote: 'Vỏ giòn thơm · Ruột mềm dai',
+      stamp: 'LÀM BẰNG\nSỰ KIÊN NHẪN',
+    },
+    qualities: [
+      { title: 'Men tự nhiên', description: 'Nuôi dưỡng từ bột, nước và thời gian' },
+      { title: 'Nguyên liệu chọn lọc', description: 'Ít thành phần, chú trọng chất lượng' },
+      { title: 'Làm thủ công', description: 'Chăm chút trong từng công đoạn' },
+      { title: 'Nướng theo mẻ nhỏ', description: 'Ưu tiên độ tươi mới của bánh' },
+    ],
+    story: {
+      eyebrow: 'Câu chuyện Hoan’s',
+      titleLine: 'Không chỉ là bánh mì.',
+      titleLead: 'Đó là câu chuyện của',
+      titleEmphasis: 'sự kiên nhẫn.',
+      paragraphs: [
+        'Hoan’s Sourdough bắt đầu từ tình yêu dành cho bánh mì thủ công và những điều được làm bằng sự chăm chút. Chúng tôi tin rằng một ổ bánh ngon không đến từ sự vội vàng, mà từ men tự nhiên khỏe mạnh, nguyên liệu tử tế và thời gian vừa đủ.',
+        'Từng mẻ bột được chăm sóc, gấp, ủ và tạo hình cẩn thận. Khi ra lò, lớp vỏ vàng giòn ôm lấy phần ruột bánh mềm dai, với hương thơm mộc mạc rất riêng.',
+      ],
+      quote: '“Điều đáng quý trong một ổ bánh là hương vị chân thật và tâm ý của người làm.”',
+      quoteCredit: 'Triết lý bánh thủ công Hoan’s',
+      imageAlt: 'Cận cảnh ổ bánh sourdough thủ công',
+      imageCaption: 'TỪ NHỮNG ĐIỀU GIẢN DỊ',
+    },
+    products: {
+      eyebrow: 'Từ lò bánh nhà Hoan’s',
+      title: 'Những ổ bánh đặc trưng',
+      introduction: 'Mỗi dòng bánh mang một sắc thái riêng — từ vị chua dịu cổ điển đến hương ngũ cốc bùi thơm và vị ngọt tự nhiên của trái cây.',
+      items: [
+        { name: 'Sourdough truyền thống', note: 'Vỏ bánh vàng giòn, ruột dai mềm, hương vị chua dịu đặc trưng.', image: 'https://images.unsplash.com/photo-1775591648306-9d1889c0b019?auto=format&fit=crop&w=900&q=85', tag: 'Kinh điển' },
+        { name: 'Sourdough ngũ cốc', note: 'Thơm bùi với các loại hạt, thêm kết cấu giòn và vị ngũ cốc tự nhiên.', image: 'https://images.unsplash.com/photo-1767065887263-875cb23a2339?auto=format&fit=crop&w=900&q=85', tag: 'Đậm vị' },
+        { name: 'Việt quất & óc chó', note: 'Vị chua ngọt hài hòa của trái cây, kết hợp cùng độ bùi của óc chó.', image: 'https://mylluvia.com/cdn/shop/files/CranberryWalnutSourdough.png?v=1766938999&width=900', tag: 'Đặc biệt' },
+        { name: 'Sourdough nguyên cám', note: 'Hương vị đậm đà của ngũ cốc, dành cho người yêu thích bánh mì nguyên bản.', image: 'https://images.unsplash.com/photo-1767065888047-b2264073364b?auto=format&fit=crop&w=900&q=85', tag: 'Mộc mạc' },
+      ],
+      cta: 'Tìm hiểu & đặt bánh',
+      footnote: 'Sản phẩm được chuẩn bị theo từng mẻ. Hình ảnh mang tính minh họa; liên hệ Hoan’s để xác nhận mẫu bánh và lịch nướng hiện có.',
+    },
+    craft: {
+      eyebrow: 'Nghệ thuật làm bánh',
+      titleLine: 'Để thời gian',
+      titleSecondLine: 'làm nên hương vị.',
+      introduction: 'Một ổ sourdough cần nhiều hơn công thức. Đó là sự quan sát, cảm nhận khối bột và kiên nhẫn với từng thay đổi tự nhiên trong quá trình lên men.',
+      steps: [
+        { number: '01', title: 'Chăm men cái', description: 'Nuôi dưỡng men tự nhiên mỗi ngày để giữ sức sống và độ ổn định cho từng mẻ bánh.' },
+        { number: '02', title: 'Ủ bột chậm', description: 'Cho bột thời gian nghỉ và lên men để phát triển hương thơm, vị chua dịu và kết cấu.' },
+        { number: '03', title: 'Tạo hình thủ công', description: 'Cảm nhận độ đàn hồi của bột, tạo hình từng ổ bánh bằng đôi tay cẩn thận.' },
+        { number: '04', title: 'Nướng đúng độ', description: 'Canh nhiệt để lớp vỏ lên màu đẹp, giòn thơm và phần ruột giữ được độ ẩm.' },
+      ],
+      closingLeft: 'CHẬM RÃI TRONG CÁCH LÀM',
+      closingRight: 'TRỌN VẸN TRONG HƯƠNG VỊ',
+    },
+    manifesto: {
+      eyebrow: 'Điều Hoan’s tin tưởng',
+      titleLine: 'Vị ngon chân thật',
+      titleSecondLine: 'đến từ những điều',
+      titleEmphasis: 'tử tế.',
+      values: [
+        { title: 'Tự nhiên & nguyên bản', description: 'Trân trọng những thành phần cơ bản và hương vị được tạo nên từ men tự nhiên.' },
+        { title: 'Thủ công & tỉ mỉ', description: 'Mỗi mẻ bánh đều được theo dõi và chăm chút qua từng công đoạn.' },
+        { title: 'Chia sẻ điều ngon lành', description: 'Mong muốn mang đến bàn ăn những ổ bánh thơm ngon, chân thành và đáng nhớ.' },
+      ],
+    },
+    contact: {
+      eyebrow: 'Thưởng thức bánh nhà Hoan’s',
+      titleLine: 'Một ổ bánh ngon,',
+      titleSecondLine: 'một niềm vui giản dị.',
+      description: 'Bánh được chuẩn bị thủ công theo từng mẻ. Hãy liên hệ trực tiếp để được tư vấn về các dòng bánh và thời gian nhận bánh.',
+      label: 'LIÊN HỆ ĐẶT BÁNH',
+      callCta: 'Gọi cho Hoan’s',
+      zalo: 'Hoặc nhắn tin qua Zalo',
+    },
+    footer: {
+      descriptionLine1: 'Bánh mì men tự nhiên làm thủ công.',
+      descriptionLine2: 'Chậm rãi trong cách làm, trọn vẹn trong hương vị.',
+      explore: 'KHÁM PHÁ', storyLink: 'Câu chuyện Hoan’s', productsLink: 'Những dòng bánh', craftLink: 'Nghệ thuật làm bánh',
+      contact: 'LIÊN HỆ', orderNote: 'Đặt bánh trực tiếp qua điện thoại.',
+      copyright: 'BẢO LƯU MỌI QUYỀN.', tagline: 'LÀM THỦ CÔNG · MEN TỰ NHIÊN · NƯỚNG MỚI',
+    },
+    accessibility: { brand: 'Hoan’s Sourdough - Trang chủ', logo: 'Logo Hoan’s Sourdough với chân dung Hoan đeo kính mát', menuOpen: 'Mở danh mục', menuClose: 'Đóng danh mục', language: 'Chọn ngôn ngữ', call: 'Gọi điện cho Hoan’s Sourdough' },
+    pageTitle: 'Hoan’s Sourdough — Bánh mì thủ công',
+    metaDescription: 'Hoan’s Sourdough — bánh mì men tự nhiên làm thủ công, lên men chậm và nướng mới theo từng mẻ.',
+  },
+  en: {
+    announcement: ['Handcrafted sourdough', 'Naturally leavened', 'Freshly baked in small batches'],
+    nav: { home: 'Home', story: 'Our story', products: 'Breads', craft: 'The craft', contact: 'Contact' },
+    call: 'Call to order',
+    hero: {
+      eyebrow: 'The art of taking it slow',
+      titleLine: 'Good bread',
+      titleEmphasis: 'takes time.',
+      description: 'With a living natural starter, carefully selected ingredients and patience at every step, Hoan’s creates handmade loaves full of character, flavour and care.',
+      storyCta: 'Discover our story',
+      handwritten: 'One loaf, made with heart.',
+      imageAlt: 'Handcrafted sourdough loaf with a golden, deeply caramelised crust',
+      photoNote: 'A crisp crust · A tender crumb',
+      stamp: 'MADE WITH\nPATIENCE',
+    },
+    qualities: [
+      { title: 'Natural starter', description: 'Nurtured with flour, water and time' },
+      { title: 'Selected ingredients', description: 'A few ingredients, chosen with care' },
+      { title: 'Handcrafted', description: 'Thoughtful care in every step' },
+      { title: 'Small-batch baking', description: 'Freshness is always a priority' },
+    ],
+    story: {
+      eyebrow: 'The Hoan’s story',
+      titleLine: 'More than bread.',
+      titleLead: 'It is a story of',
+      titleEmphasis: 'patience.',
+      paragraphs: [
+        'Hoan’s Sourdough began with a love for artisan bread and the beauty of things made with care. We believe a good loaf cannot be rushed: it comes from a healthy natural starter, honest ingredients and time given generously.',
+        'Every dough is tended, folded, proofed and shaped with care. From the oven comes a golden, crisp crust wrapped around a tender, chewy crumb, with a quietly distinctive aroma.',
+      ],
+      quote: '“The heart of a good loaf is honest flavour and the care of the hands that made it.”',
+      quoteCredit: 'The Hoan’s artisan bread philosophy',
+      imageAlt: 'Close-up of a handcrafted sourdough loaf',
+      imageCaption: 'ROOTED IN SIMPLE THINGS',
+    },
+    products: {
+      eyebrow: 'From Hoan’s kitchen',
+      title: 'Our signature loaves',
+      introduction: 'Each loaf has its own character — from the gentle tang of a classic sourdough to nutty grains and the natural sweetness of fruit.',
+      items: [
+        { name: 'Classic sourdough', note: 'A golden, crisp crust, a tender chewy crumb and the signature gentle tang.', image: 'https://images.unsplash.com/photo-1775591648306-9d1889c0b019?auto=format&fit=crop&w=900&q=85', tag: 'The classic' },
+        { name: 'Multigrain sourdough', note: 'A nutty blend of grains and seeds, with extra crunch and wholesome flavour.', image: 'https://images.unsplash.com/photo-1767065887263-875cb23a2339?auto=format&fit=crop&w=900&q=85', tag: 'Hearty' },
+        { name: 'Blueberry & walnut', note: 'A balanced fruit sweetness and gentle tartness meet the richness of walnuts.', image: 'https://mylluvia.com/cdn/shop/files/CranberryWalnutSourdough.png?v=1766938999&width=900', tag: 'Specialty' },
+        { name: 'Whole wheat sourdough', note: 'A deeper grain flavour for those who love a more rustic, wholesome loaf.', image: 'https://images.unsplash.com/photo-1767065888047-b2264073364b?auto=format&fit=crop&w=900&q=85', tag: 'Rustic' },
+      ],
+      cta: 'Enquire & order',
+      footnote: 'Our breads are prepared in small batches. Images are for illustration; please contact Hoan’s to confirm available loaves and bake days.',
+    },
+    craft: {
+      eyebrow: 'The art of sourdough',
+      titleLine: 'Where time',
+      titleSecondLine: 'creates flavour.',
+      introduction: 'A sourdough loaf takes more than a recipe. It takes observation, a feel for the dough and patience with every natural change during fermentation.',
+      steps: [
+        { number: '01', title: 'Nurture the starter', description: 'Feed and care for the natural starter every day to keep each batch lively and consistent.' },
+        { number: '02', title: 'Slow fermentation', description: 'Give the dough time to rest and ferment, building aroma, gentle tang and texture.' },
+        { number: '03', title: 'Shape by hand', description: 'Read the dough’s elasticity and carefully shape every loaf by hand.' },
+        { number: '04', title: 'Bake to perfection', description: 'Watch the heat to develop a beautiful crisp crust while keeping the crumb moist.' },
+      ],
+      closingLeft: 'SLOW IN THE MAKING',
+      closingRight: 'FULL OF FLAVOUR',
+    },
+    manifesto: {
+      eyebrow: 'What we believe',
+      titleLine: 'Honest flavour',
+      titleSecondLine: 'begins with',
+      titleEmphasis: 'good things.',
+      values: [
+        { title: 'Natural & honest', description: 'We honour simple ingredients and the flavour that comes from a natural starter.' },
+        { title: 'Handmade with care', description: 'Every batch is observed and thoughtfully tended through each stage.' },
+        { title: 'Goodness to share', description: 'We hope to bring delicious, sincere and memorable loaves to your table.' },
+      ],
+    },
+    contact: {
+      eyebrow: 'A little taste of Hoan’s',
+      titleLine: 'A lovely loaf,',
+      titleSecondLine: 'a simple kind of joy.',
+      description: 'Every loaf is handcrafted in small batches. Get in touch to ask about our breads and the next available pick-up time.',
+      label: 'ORDER & ENQUIRIES',
+      callCta: 'Call Hoan’s',
+      zalo: 'Or send us a message on Zalo',
+    },
+    footer: {
+      descriptionLine1: 'Handcrafted, naturally leavened bread.',
+      descriptionLine2: 'Slow in the making, full of flavour.',
+      explore: 'EXPLORE', storyLink: 'Our story', productsLink: 'Our breads', craftLink: 'The craft',
+      contact: 'CONTACT', orderNote: 'Order directly by phone.',
+      copyright: 'ALL RIGHTS RESERVED.', tagline: 'HANDCRAFTED · NATURAL STARTER · FRESHLY BAKED',
+    },
+    accessibility: { brand: 'Hoan’s Sourdough - Home', logo: 'Hoan’s Sourdough logo featuring Hoan in sunglasses', menuOpen: 'Open navigation', menuClose: 'Close navigation', language: 'Choose language', call: 'Call Hoan’s Sourdough' },
+    pageTitle: 'Hoan’s Sourdough — Artisan Bread',
+    metaDescription: 'Hoan’s Sourdough — handcrafted naturally leavened bread, slowly fermented and freshly baked in small batches.',
+  },
+};
+
+function PhoneIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`phone-icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M7.2 3.8h-2a1.7 1.7 0 0 0-1.7 1.8c.2 8.1 6.8 14.7 14.9 14.9a1.7 1.7 0 0 0 1.8-1.7v-2a1.7 1.7 0 0 0-1.4-1.7l-2.7-.5a1.7 1.7 0 0 0-1.7.7l-.9 1.1a15 15 0 0 1-6.8-6.8l1.1-.9a1.7 1.7 0 0 0 .7-1.7l-.5-2.7a1.7 1.7 0 0 0-1.7-1.4Z" />
+    </svg>
+  );
+}
+
+function LanguageSwitch({ lang, onChange, label }: { lang: Language; onChange: (language: Language) => void; label: string }) {
+  return (
+    <div className="language-switch" role="group" aria-label={label}>
+      <button type="button" className={lang === 'vi' ? 'active' : ''} aria-pressed={lang === 'vi'} onClick={() => onChange('vi')}>VI</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" className={lang === 'en' ? 'active' : ''} aria-pressed={lang === 'en'} onClick={() => onChange('en')}>EN</button>
+    </div>
+  );
+}
+
+function Header({ lang, onChange, t }: { lang: Language; onChange: (language: Language) => void; t: typeof content.vi }) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  const links = [
+    ['#trang-chu', t.nav.home],
+    ['#cau-chuyen', t.nav.story],
+    ['#san-pham', t.nav.products],
+    ['#nghe-thuat', t.nav.craft],
+    ['#lien-he', t.nav.contact],
+  ];
+
+  return (
+    <>
+      <div className="announcement">
+        <span>{t.announcement[0]}</span><i />
+        <span>{t.announcement[1]}</span><i />
+        <span>{t.announcement[2]}</span>
+      </div>
+      <header className="site-header">
+        <a className="brand" href="#trang-chu" onClick={close} aria-label={t.accessibility.brand}>
+          <img src="/images/hoans-logo-mascot.webp" alt={t.accessibility.logo} />
+          <span className="brand-copy"><strong>Hoan’s Sourdough</strong><small>BÁNH MÌ MEN TỰ NHIÊN</small></span>
+        </a>
+        <nav className={open ? 'nav nav-open' : 'nav'} aria-label={lang === 'vi' ? 'Điều hướng chính' : 'Main navigation'}>
+          {links.map(([href, label]) => <a href={href} onClick={close} key={href}>{label}</a>)}
+        </nav>
+        <div className="header-right">
+          <LanguageSwitch lang={lang} onChange={onChange} label={t.accessibility.language} />
+          <a className="header-contact" href={`tel:${PHONE}`} aria-label={t.accessibility.call}>
+            <PhoneIcon /><span>+84 903 004 854</span>
+          </a>
+          <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? t.accessibility.menuClose : t.accessibility.menuOpen} aria-expanded={open}>
+            <span /><span /><span />
+          </button>
+        </div>
+      </header>
+    </>
+  );
+}
+
+function Eyebrow({ children }: { children: ReactNode }) {
+  return <div className="eyebrow">{children}</div>;
+}
+
+export default function App() {
+  const [lang, setLang] = useState<Language>(() => {
+    try {
+      return window.localStorage.getItem('hoans-language') === 'en' ? 'en' : 'vi';
+    } catch {
+      return 'vi';
+    }
+  });
+  const t = content[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', t.metaDescription);
+    try {
+      window.localStorage.setItem('hoans-language', lang);
+    } catch {
+      // Language switching still works when browser storage is unavailable.
+    }
+  }, [lang, t.metaDescription, t.pageTitle]);
+
+  return (
+    <>
+      <Header lang={lang} onChange={setLang} t={t} />
+      <main>
+        <section className="hero" id="trang-chu">
+          <div className="hero-copy">
+            <Eyebrow>{t.hero.eyebrow}</Eyebrow>
+            <h1>{t.hero.titleLine}<br /><em>{t.hero.titleEmphasis}</em></h1>
+            <p>{t.hero.description}</p>
+            <div className="hero-actions">
+              <a className="button button-dark" href={`tel:${PHONE}`}><PhoneIcon />{t.call}</a>
+              <a className="button button-light" href="#cau-chuyen">{t.hero.storyCta}</a>
+            </div>
+            <div className="handwritten">{t.hero.handwritten}</div>
+            <div className="hero-index"><span>01</span><b /><span>04</span><small>HOAN’S SOURDOUGH</small></div>
+          </div>
+          <div className="hero-visual">
+            <img src="https://images.unsplash.com/photo-1767065887975-a09671b8d683?auto=format&fit=crop&w=1800&q=88" alt={t.hero.imageAlt} />
+            <div className="photo-note">{t.hero.photoNote}</div>
+            <div className="round-stamp">{t.hero.stamp.split('\n').map((line, index) => <span key={index}>{line}</span>)}</div>
+          </div>
+        </section>
+
+        <section className="qualities">
+          {t.qualities.map((quality, index) => (
+            <div className="quality" key={quality.title}>
+              <span className="quality-mark">{['✳', '❧', '♡', '✺'][index]}</span>
+              <div><strong>{quality.title}</strong><small>{quality.description}</small></div>
+            </div>
+          ))}
+        </section>
+
+        <section className="story section" id="cau-chuyen">
+          <div className="story-image-wrap">
+            <img src="https://images.unsplash.com/photo-1767065887975-a09671b8d683?auto=format&fit=crop&w=1800&q=88" alt={t.story.imageAlt} />
+            <span className="image-caption">{t.story.imageCaption}</span>
+          </div>
+          <div className="story-content">
+            <Eyebrow>{t.story.eyebrow}</Eyebrow>
+            <h2>{t.story.titleLine}<br />{t.story.titleLead} <em>{t.story.titleEmphasis}</em></h2>
+            <p>{t.story.paragraphs[0]}</p>
+            <p>{t.story.paragraphs[1]}</p>
+            <blockquote>{t.story.quote}<small>{t.story.quoteCredit}</small></blockquote>
+          </div>
+        </section>
+
+        <section className="products section" id="san-pham">
+          <div className="section-heading">
+            <Eyebrow>{t.products.eyebrow}</Eyebrow>
+            <h2>{t.products.title}</h2>
+            <p>{t.products.introduction}</p>
+          </div>
+          <div className="product-grid">
+            {t.products.items.map((product, index) => (
+              <article className="product-card" key={product.name}>
+                <div className="product-image">
+                  <img src={product.image} alt={product.name} loading="lazy" />
+                  <span className="product-tag">{product.tag}</span>
+                  <span className="product-number">0{index + 1}</span>
+                </div>
+                <div className="product-details">
+                  <h3>{product.name}</h3>
+                  <p>{product.note}</p>
+                  <a href={`tel:${PHONE}`}><PhoneIcon />{t.products.cta}</a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="product-footnote">{t.products.footnote}</p>
+        </section>
+
+        <section className="craft section" id="nghe-thuat">
+          <div className="craft-heading">
+            <div><Eyebrow>{t.craft.eyebrow}</Eyebrow><h2>{t.craft.titleLine}<br />{t.craft.titleSecondLine}</h2></div>
+            <p>{t.craft.introduction}</p>
+          </div>
+          <div className="craft-grid">
+            {t.craft.steps.map((step) => (
+              <article className="craft-step" key={step.number}>
+                <span>{step.number}</span><h3>{step.title}</h3><p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="craft-bottom"><span>{t.craft.closingLeft}</span><b /><span>{t.craft.closingRight}</span></div>
+        </section>
+
+        <section className="manifesto">
+          <div className="manifesto-inner">
+            <Eyebrow>{t.manifesto.eyebrow}</Eyebrow>
+            <h2>{t.manifesto.titleLine}<br />{t.manifesto.titleSecondLine} <em>{t.manifesto.titleEmphasis}</em></h2>
+            <div className="manifesto-columns">
+              {t.manifesto.values.map((value) => (
+                <p key={value.title}><strong>{value.title}</strong><br />{value.description}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="contact section" id="lien-he">
+          <div className="contact-copy">
+            <Eyebrow>{t.contact.eyebrow}</Eyebrow>
+            <h2>{t.contact.titleLine}<br />{t.contact.titleSecondLine}</h2>
+            <p>{t.contact.description}</p>
+          </div>
+          <div className="contact-card">
+            <span className="contact-label">{t.contact.label}</span>
+            <a className="contact-number" href={`tel:${PHONE}`}>+84 903 004 854</a>
+            <a className="button button-dark" href={`tel:${PHONE}`}><PhoneIcon />{t.contact.callCta}</a>
+            <a className="zalo-link" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.contact.zalo} ↗</a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <img src="/images/hoans-logo-mascot.webp" alt={t.accessibility.logo} />
+            <p>{t.footer.descriptionLine1}<br />{t.footer.descriptionLine2}</p>
+          </div>
+          <div>
+            <h4>{t.footer.explore}</h4>
+            <a href="#cau-chuyen">{t.footer.storyLink}</a>
+            <a href="#san-pham">{t.footer.productsLink}</a>
+            <a href="#nghe-thuat">{t.footer.craftLink}</a>
+          </div>
+          <div>
+            <h4>{t.footer.contact}</h4>
+            <a className="footer-phone" href={`tel:${PHONE}`}><PhoneIcon />+84 903 004 854</a>
+            <a href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">Zalo Hoan’s</a>
+            <span>{t.footer.orderNote}</span>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 HOAN’S SOURDOUGH. {t.footer.copyright}</span>
+          <span>{t.footer.tagline}</span>
+        </div>
+      </footer>
+    </>
+  );
+}
