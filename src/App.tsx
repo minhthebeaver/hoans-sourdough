@@ -433,7 +433,7 @@ export default function App() {
           </div>
           <div className="contact-card">
             <span className="contact-label">{t.contact.label}</span>
-            <a className="contact-number" href={`tel:${PHONE}`}>+84 903 004 854</a>
+            <a className="contact-number" href={`tel:${PHONE}`}><PhoneIcon />+84 903 004 854</a>
             <a className="button button-dark" href={`tel:${PHONE}`}><PhoneIcon />{t.contact.callCta}</a>
             <a className="zalo-link" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.contact.zalo} ↗</a>
           </div>
