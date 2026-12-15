@@ -28,7 +28,7 @@ const content: Record<Language, {
   qualities: { title: string; description: string }[];
   story: {
     eyebrow: string; titleLine: string; titleLead: string; titleEmphasis: string;
-    paragraphs: [string, string]; quote: string; quoteCredit: string; imageAlt: string; imageCaption: string;
+    paragraphs: [string, string]; quote: string; imageAlt: string; imageCaption: string;
     ownerName: string; ownerRole: string;
   };
   products: {
@@ -87,7 +87,6 @@ const content: Record<Language, {
         'Từng mẻ bột được chăm sóc, gấp, ủ và tạo hình cẩn thận. Khi ra lò, lớp vỏ vàng giòn ôm lấy phần ruột bánh mềm dai, với hương thơm mộc mạc rất riêng.',
       ],
       quote: '“Điều đáng quý trong một ổ bánh là hương vị chân thật và tâm ý của người làm.”',
-      quoteCredit: 'Lời Hoan về bánh thủ công',
       ownerName: 'HOAN',
       ownerRole: 'Chủ tiệm',
       imageAlt: 'Cận cảnh ổ bánh sourdough thủ công',
@@ -183,7 +182,6 @@ const content: Record<Language, {
         'Every dough is tended, folded, proofed and shaped with care. From the oven comes a golden, crisp crust wrapped around a tender, chewy crumb, with a quietly distinctive aroma.',
       ],
       quote: '“The heart of a good loaf is honest flavour and the care of the hands that made it.”',
-      quoteCredit: 'A note from Hoan',
       ownerName: 'HOAN',
       ownerRole: 'The owner',
       imageAlt: 'Close-up of a handcrafted sourdough loaf',
@@ -483,7 +481,7 @@ export default function App() {
             <h2>{t.story.titleLine}<br />{t.story.titleLead} <em>{t.story.titleEmphasis}</em></h2>
             <p>{t.story.paragraphs[0]}</p>
             <p>{t.story.paragraphs[1]}</p>
-            <blockquote>{t.story.quote}<small>{t.story.quoteCredit}</small></blockquote>
+            <blockquote>{t.story.quote}</blockquote>
             <div className="owner-signature" aria-label={t.story.ownerRole}>
               <span className="owner-signature-mark" aria-hidden="true">H</span>
               <span><strong>{t.story.ownerName}</strong><small>{t.story.ownerRole}</small></span>
