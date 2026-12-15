@@ -251,6 +251,62 @@ function PhoneIcon({ className = '' }: { className?: string }) {
   );
 }
 
+function QualityIcon({ index }: { index: number }) {
+  const common = {
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.55,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
+
+  return (
+    <svg className="quality-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...common}>
+      {index === 0 && (
+        <>
+          <path d="M12 20V9.5" />
+          <path d="M12 14.5c-4.8 0-7-2.2-7-5.8 4.6 0 7 2.2 7 5.8Z" />
+          <path d="M12 11.5c0-4 2.4-6.5 6.5-6.5 0 4.1-2.5 6.5-6.5 6.5Z" />
+          <path d="M5 20h14" />
+        </>
+      )}
+      {index === 1 && (
+        <>
+          <path d="M12 21V4" />
+          <path d="M12 8c-3.2 0-5-1.4-5.3-4 3.2 0 5 1.4 5.3 4Z" />
+          <path d="M12 11c3.2 0 5-1.4 5.3-4-3.2 0-5 1.4-5.3 4Z" />
+          <path d="M12 14c-3.1 0-4.7-1.3-5-3.7 3 0 4.7 1.3 5 3.7Z" />
+          <path d="M12 17c3 0 4.7-1.3 5-3.7-3 0-4.7 1.3-5 3.7Z" />
+        </>
+      )}
+      {index === 2 && (
+        <>
+          <path d="M4 13.5c0-3.5 3.2-6 8-6s8 2.5 8 6v3.2c0 1.3-1 2.3-2.3 2.3H6.3C5 19 4 18 4 16.7v-3.2Z" />
+          <path d="M8.2 11.5 10 14m3-3 1.7 2.5" />
+          <path d="M4 16.5c4.6 1.4 11.4 1.4 16 0" />
+        </>
+      )}
+      {index === 3 && (
+        <>
+          <rect x="3.5" y="5" width="17" height="15" rx="2" />
+          <path d="M7 5V3.5m10 1.5V3.5M7 9h10" />
+          <path d="M7 15c.3-2.3 2.2-3.8 5-3.8s4.7 1.5 5 3.8" />
+          <path d="M9 17h6" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function ExternalLinkIcon() {
+  return (
+    <svg className="external-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M13 5h6v6M19 5l-9 9" />
+      <path d="M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    </svg>
+  );
+}
+
 function LanguageSwitch({ lang, onChange, label }: { lang: Language; onChange: (language: Language) => void; label: string }) {
   return (
     <div className="language-switch" role="group" aria-label={label}>
@@ -353,7 +409,7 @@ export default function App() {
         <section className="qualities">
           {t.qualities.map((quality, index) => (
             <div className="quality" key={quality.title}>
-              <span className="quality-mark">{['✳', '❧', '♡', '✺'][index]}</span>
+              <span className="quality-mark"><QualityIcon index={index} /></span>
               <div><strong>{quality.title}</strong><small>{quality.description}</small></div>
             </div>
           ))}
@@ -435,7 +491,7 @@ export default function App() {
             <span className="contact-label">{t.contact.label}</span>
             <a className="contact-number" href={`tel:${PHONE}`}><PhoneIcon />+84 903 004 854</a>
             <a className="button button-dark" href={`tel:${PHONE}`}><PhoneIcon />{t.contact.callCta}</a>
-            <a className="zalo-link" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.contact.zalo} ↗</a>
+            <a className="zalo-link" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.contact.zalo} <ExternalLinkIcon /></a>
           </div>
         </section>
       </main>
