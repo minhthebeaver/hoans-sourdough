@@ -383,6 +383,38 @@ export default function App() {
     }
   }, [lang, t.metaDescription, t.pageTitle]);
 
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!revealItems.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -48px 0px',
+    });
+
+    revealItems.forEach((item) => {
+      item.classList.add('reveal-ready');
+      observer.observe(item);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <Header lang={lang} onChange={setLang} t={t} />
@@ -399,7 +431,7 @@ export default function App() {
             <div className="handwritten">{t.hero.handwritten}</div>
             <div className="hero-index"><span>01</span><b /><span>04</span><small>HOAN’S SOURDOUGH</small></div>
           </div>
-          <div className="hero-visual">
+          <div className="hero-visual" data-reveal="right">
             <img src="https://images.unsplash.com/photo-1767065887975-a09671b8d683?auto=format&fit=crop&w=1800&q=88" alt={t.hero.imageAlt} />
             <div className="photo-note">{t.hero.photoNote}</div>
             <div className="round-stamp">{t.hero.stamp.split('\n').map((line, index) => <span key={index}>{line}</span>)}</div>
@@ -409,18 +441,18 @@ export default function App() {
         <section className="qualities">
           {t.qualities.map((quality, index) => (
             <div className="quality" key={quality.title}>
-              <span className="quality-mark"><QualityIcon index={index} /></span>
+              <span className="quality-mark" data-reveal="up"><QualityIcon index={index} /></span>
               <div><strong>{quality.title}</strong><small>{quality.description}</small></div>
             </div>
           ))}
         </section>
 
         <section className="story section" id="cau-chuyen">
-          <div className="story-image-wrap">
-            <img src="https://images.unsplash.com/photo-1767065887975-a09671b8d683?auto=format&fit=crop&w=1800&q=88" alt={t.story.imageAlt} />
+          <div className="story-image-wrap" data-reveal="left">
+            <img src="https://images.unsplash.com/photo-1767065887263-875cb23a2339?auto=format&fit=crop&w=1400&q=88" alt={t.story.imageAlt} />
             <span className="image-caption">{t.story.imageCaption}</span>
           </div>
-          <div className="story-content">
+          <div className="story-content" data-reveal="right">
             <Eyebrow>{t.story.eyebrow}</Eyebrow>
             <h2>{t.story.titleLine}<br />{t.story.titleLead} <em>{t.story.titleEmphasis}</em></h2>
             <p>{t.story.paragraphs[0]}</p>
@@ -430,14 +462,14 @@ export default function App() {
         </section>
 
         <section className="products section" id="san-pham">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal="up">
             <Eyebrow>{t.products.eyebrow}</Eyebrow>
             <h2>{t.products.title}</h2>
             <p>{t.products.introduction}</p>
           </div>
           <div className="product-grid">
             {t.products.items.map((product, index) => (
-              <article className="product-card" key={product.name}>
+              <article className="product-card" key={product.name} data-reveal="up">
                 <div className="product-image">
                   <img src={product.image} alt={product.name} loading="lazy" />
                   <span className="product-tag">{product.tag}</span>
@@ -455,13 +487,13 @@ export default function App() {
         </section>
 
         <section className="craft section" id="nghe-thuat">
-          <div className="craft-heading">
+          <div className="craft-heading" data-reveal="left">
             <div><Eyebrow>{t.craft.eyebrow}</Eyebrow><h2>{t.craft.titleLine}<br />{t.craft.titleSecondLine}</h2></div>
             <p>{t.craft.introduction}</p>
           </div>
           <div className="craft-grid">
             {t.craft.steps.map((step) => (
-              <article className="craft-step" key={step.number}>
+              <article className="craft-step" key={step.number} data-reveal="up">
                 <span>{step.number}</span><h3>{step.title}</h3><p>{step.description}</p>
               </article>
             ))}
@@ -470,7 +502,7 @@ export default function App() {
         </section>
 
         <section className="manifesto">
-          <div className="manifesto-inner">
+          <div className="manifesto-inner" data-reveal="up">
             <Eyebrow>{t.manifesto.eyebrow}</Eyebrow>
             <h2>{t.manifesto.titleLine}<br />{t.manifesto.titleSecondLine} <em>{t.manifesto.titleEmphasis}</em></h2>
             <div className="manifesto-columns">
@@ -482,12 +514,12 @@ export default function App() {
         </section>
 
         <section className="contact section" id="lien-he">
-          <div className="contact-copy">
+          <div className="contact-copy" data-reveal="left">
             <Eyebrow>{t.contact.eyebrow}</Eyebrow>
             <h2>{t.contact.titleLine}<br />{t.contact.titleSecondLine}</h2>
             <p>{t.contact.description}</p>
           </div>
-          <div className="contact-card">
+          <div className="contact-card" data-reveal="right">
             <span className="contact-label">{t.contact.label}</span>
             <a className="contact-number" href={`tel:${PHONE}`}><PhoneIcon />+84 903 004 854</a>
             <a className="button button-dark" href={`tel:${PHONE}`}><PhoneIcon />{t.contact.callCta}</a>
