@@ -97,10 +97,10 @@ const content: Record<Language, {
       title: 'Những ổ bánh đặc trưng',
       introduction: 'Mỗi dòng bánh mang một sắc thái riêng — từ vị chua dịu cổ điển đến hương ngũ cốc bùi thơm và vị ngọt tự nhiên của trái cây.',
       items: [
-        { name: 'Sourdough truyền thống', note: 'Vỏ bánh vàng giòn, ruột dai mềm, hương vị chua dịu đặc trưng.', image: 'https://images.unsplash.com/photo-1775591648306-9d1889c0b019?auto=format&fit=crop&w=900&q=85', tag: 'Kinh điển' },
-        { name: 'Sourdough ngũ cốc', note: 'Thơm bùi với các loại hạt, thêm kết cấu giòn và vị ngũ cốc tự nhiên.', image: 'https://images.unsplash.com/photo-1767065887263-875cb23a2339?auto=format&fit=crop&w=900&q=85', tag: 'Đậm vị' },
-        { name: 'Việt quất & óc chó', note: 'Vị chua ngọt hài hòa của trái cây, kết hợp cùng độ bùi của óc chó.', image: 'https://mylluvia.com/cdn/shop/files/CranberryWalnutSourdough.png?v=1766938999&width=900', tag: 'Đặc biệt' },
-        { name: 'Sourdough nguyên cám', note: 'Hương vị đậm đà của ngũ cốc, dành cho người yêu thích bánh mì nguyên bản.', image: 'https://images.unsplash.com/photo-1767065888047-b2264073364b?auto=format&fit=crop&w=900&q=85', tag: 'Mộc mạc' },
+        { name: 'Sourdough truyền thống', note: 'Vỏ bánh vàng giòn, ruột dai mềm, hương vị chua dịu đặc trưng.', image: '/api/image?name=classic', tag: 'Kinh điển' },
+        { name: 'Sourdough ngũ cốc', note: 'Thơm bùi với các loại hạt, thêm kết cấu giòn và vị ngũ cốc tự nhiên.', image: '/api/image?name=multigrain', tag: 'Đậm vị' },
+        { name: 'Việt quất & óc chó', note: 'Vị chua ngọt hài hòa của trái cây, kết hợp cùng độ bùi của óc chó.', image: '/api/image?name=cranberry', tag: 'Đặc biệt' },
+        { name: 'Sourdough nguyên cám', note: 'Hương vị đậm đà của ngũ cốc, dành cho người yêu thích bánh mì nguyên bản.', image: '/api/image?name=wholegrain', tag: 'Mộc mạc' },
       ],
       cta: 'Tìm hiểu & đặt bánh',
       footnote: 'Sản phẩm được chuẩn bị theo từng mẻ. Hình ảnh mang tính minh họa; liên hệ Hoan để xác nhận mẫu bánh và lịch nướng hiện có.',
@@ -192,10 +192,10 @@ const content: Record<Language, {
       title: 'Our signature loaves',
       introduction: 'Each loaf has its own character — from the gentle tang of a classic sourdough to nutty grains and the natural sweetness of fruit.',
       items: [
-        { name: 'Classic sourdough', note: 'A golden, crisp crust, a tender chewy crumb and the signature gentle tang.', image: 'https://images.unsplash.com/photo-1775591648306-9d1889c0b019?auto=format&fit=crop&w=900&q=85', tag: 'The classic' },
-        { name: 'Multigrain sourdough', note: 'A nutty blend of grains and seeds, with extra crunch and wholesome flavour.', image: 'https://images.unsplash.com/photo-1767065887263-875cb23a2339?auto=format&fit=crop&w=900&q=85', tag: 'Hearty' },
-        { name: 'Blueberry & walnut', note: 'A balanced fruit sweetness and gentle tartness meet the richness of walnuts.', image: 'https://mylluvia.com/cdn/shop/files/CranberryWalnutSourdough.png?v=1766938999&width=900', tag: 'Specialty' },
-        { name: 'Whole wheat sourdough', note: 'A deeper grain flavour for those who love a more rustic, wholesome loaf.', image: 'https://images.unsplash.com/photo-1767065888047-b2264073364b?auto=format&fit=crop&w=900&q=85', tag: 'Rustic' },
+        { name: 'Classic sourdough', note: 'A golden, crisp crust, a tender chewy crumb and the signature gentle tang.', image: '/api/image?name=classic', tag: 'The classic' },
+        { name: 'Multigrain sourdough', note: 'A nutty blend of grains and seeds, with extra crunch and wholesome flavour.', image: '/api/image?name=multigrain', tag: 'Hearty' },
+        { name: 'Blueberry & walnut', note: 'A balanced fruit sweetness and gentle tartness meet the richness of walnuts.', image: '/api/image?name=cranberry', tag: 'Specialty' },
+        { name: 'Whole wheat sourdough', note: 'A deeper grain flavour for those who love a more rustic, wholesome loaf.', image: '/api/image?name=wholegrain', tag: 'Rustic' },
       ],
       cta: 'Enquire & order',
       footnote: 'Our breads are prepared in small batches. Images are for illustration; please contact Hoan to confirm available loaves and bake days.',
@@ -466,7 +466,7 @@ export default function App() {
             <div className="hero-index"><span>01</span><b /><span>04</span><small>HOAN SOURDOUGH</small></div>
           </div>
           <div className="hero-visual" data-reveal="right">
-            <img src="https://images.unsplash.com/photo-1767065887975-a09671b8d683?auto=format&fit=crop&w=1800&q=88" alt={t.hero.imageAlt} />
+            <img src="/api/image?name=hero" alt={t.hero.imageAlt} />
             <div className="photo-note">{t.hero.photoNote}</div>
             <div className="round-stamp">{t.hero.stamp.split('\n').map((line, index) => <span key={index}>{line}</span>)}</div>
           </div>
@@ -483,7 +483,7 @@ export default function App() {
 
         <section className="story section" id="cau-chuyen">
           <div className="story-image-wrap" data-reveal="left">
-            <img src="https://images.unsplash.com/photo-1767065887263-875cb23a2339?auto=format&fit=crop&w=1400&q=88" alt={t.story.imageAlt} />
+            <img src="/api/image?name=story" alt={t.story.imageAlt} />
             <span className="image-caption">{t.story.imageCaption}</span>
           </div>
           <div className="story-content" data-reveal="right">
