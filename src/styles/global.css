@@ -2602,3 +2602,51 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   }
   .order-message-panel { animation: none !important; }
 }
+
+
+/* Mobile Safari: keep native date controls inside the form card. */
+.order-form-area,
+.order-form,
+.order-field-grid,
+.order-field {
+  min-width: 0;
+  max-width: 100%;
+}
+.order-field-grid {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  width: 100%;
+}
+.order-field input,
+.order-field select,
+.order-field textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.order-field input[type="date"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  .order-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .order-field,
+  .order-field input,
+  .order-field select,
+  .order-field textarea,
+  .order-field input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .order-field-grid { grid-template-columns: minmax(0, 1fr); }
+}
