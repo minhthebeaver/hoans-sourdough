@@ -774,9 +774,11 @@ export default function App() {
                   <span>{t.orderForm.quantityLabel}</span>
                   <input name="quantity" type="number" inputMode="numeric" min="1" step="1" defaultValue="1" required />
                 </label>
-                <label className="order-field">
+                <label className="order-field order-date-field">
                   <span>{t.orderForm.dateLabel}</span>
-                  <input name="requestedDate" type="date" />
+                  <span className="order-date-control">
+                    <input className="order-date-input" name="requestedDate" type="date" />
+                  </span>
                   <small>{t.orderForm.dateHint}</small>
                 </label>
               </div>

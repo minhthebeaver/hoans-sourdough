@@ -2604,11 +2604,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 }
 
 
-/* Mobile Safari: keep native date controls inside the form card. */
+
+/* iOS WebKit date input fix:
+   padding on native date inputs can make width:100% overflow the form.
+   Put the visual padding on the wrapper, not the input itself. */
 .order-form-area,
 .order-form,
 .order-field-grid,
-.order-field {
+.order-field,
+.order-date-control {
   min-width: 0;
   max-width: 100%;
 }
@@ -2623,30 +2627,79 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   max-width: 100%;
   box-sizing: border-box;
 }
-.order-field input[type="date"] {
-  display: block;
+.order-date-control {
+  display: flex;
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  min-inline-size: 0;
-  box-sizing: border-box;
-  font-size: 16px;
+  min-height: 49px;
+  align-items: center;
+  padding: 11px 14px;
+  overflow: hidden;
+  border: 1px solid #d7c7a8;
+  background: #fffdf8;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-@media (max-width: 760px) {
+.order-date-control:focus-within {
+  border-color: #9b7947;
+  background: #fffefa;
+  box-shadow: 0 0 0 3px rgb(184 137 72 / 12%);
+}
+.order-field .order-date-input {
+  display: block;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  height: 1.5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  color: #403322;
+  background: transparent;
+  font: 400 16px / 1.5 "Be Vietnam Pro", sans-serif;
+  letter-spacing: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+}
+.order-field .order-date-input:focus {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.order-field .order-date-input::-webkit-date-and-time-value {
+  width: 100%;
+  min-width: 0;
+  height: 1.5em;
+  margin: 0;
+  text-align: left;
+}
+.order-field .order-date-input::-webkit-calendar-picker-indicator {
+  flex: 0 0 auto;
+  margin: 0 0 0 8px;
+  padding: 0;
+}
+@media (max-width: 1024px), (pointer: coarse) {
   .order-field-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 14px;
   }
-  .order-field,
-  .order-field input,
-  .order-field select,
-  .order-field textarea,
-  .order-field input[type="date"] {
+  .order-field-grid > .order-field,
+  .order-field-grid > .order-field > .order-date-control {
     width: 100%;
     min-width: 0;
     max-width: 100%;
   }
-}
-@media (max-width: 420px) {
-  .order-field-grid { grid-template-columns: minmax(0, 1fr); }
+  .order-field-grid .order-date-input {
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 0;
+  }
 }
