@@ -1906,10 +1906,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   cursor: pointer;
   font: 600 0.8125rem / 1.4 "Be Vietnam Pro", sans-serif;
 }
-.order-submit span {
-  font-size: 1.1rem;
-  line-height: 1;
+.arrow-up-right-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--ease-editorial);
 }
+.order-submit-icon { width: 17px; height: 17px; flex-basis: 17px; }
+.order-submit:hover .order-submit-icon,
+.footer-order-link:hover .footer-order-icon { transform: translate(3px, -3px); }
 .order-message-panel {
   display: flex;
   flex-direction: column;
@@ -2501,4 +2512,93 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
     letter-spacing: 0.055em;
   }
   .footer-bottom > span:last-child { max-width: 100%; text-align: left; }
+}
+
+
+/* Refined interaction motion — quiet, consistent and touch-friendly. */
+.button,
+.header-contact,
+.footer-order-link,
+.footer-column > a,
+.product-details > a,
+.order-contact-zalo {
+  -webkit-tap-highlight-color: transparent;
+}
+.button:active,
+.header-contact:active,
+.footer-order-link:active {
+  transform: translateY(0) scale(0.985);
+}
+.button:focus-visible,
+.header-contact:focus-visible,
+.footer-order-link:focus-visible,
+.footer-column > a:focus-visible,
+.product-details > a:focus-visible,
+.order-contact-zalo:focus-visible {
+  outline: 2px solid #b58a4e;
+  outline-offset: 4px;
+}
+.header-contact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(57 67 46 / 12%);
+}
+.product-details > a {
+  transition: color 0.3s ease, gap 0.35s var(--ease-editorial);
+}
+.product-details > a:hover { gap: 12px; }
+.faq-item summary {
+  transition: color 0.25s ease, padding-left 0.35s var(--ease-editorial);
+}
+.faq-item summary:hover { color: #8b6739; }
+.footer-column > a {
+  transform: translateX(0);
+  transition: color 0.25s ease, transform 0.35s var(--ease-editorial);
+}
+.footer-column > a:hover { transform: translateX(3px); }
+.footer-zalo .external-link-icon {
+  transition: transform 0.35s var(--ease-editorial);
+}
+.footer-zalo:hover .external-link-icon { transform: translate(2px, -2px); }
+.order-message-panel {
+  transform-origin: top center;
+  animation: order-message-in 0.48s var(--ease-editorial) both;
+}
+@keyframes order-message-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.footer-brand img {
+  transition: transform 0.6s var(--ease-editorial), filter 0.6s ease;
+}
+.footer-brand:hover img {
+  transform: translateY(-3px) rotate(-1.5deg);
+  filter: drop-shadow(0 7px 8px rgb(0 0 0 / 13%));
+}
+
+/* Slightly richer stagger on scroll without changing the existing reveal system. */
+.footer-explore.reveal-ready,
+.footer-contact.reveal-ready {
+  transition-delay: 100ms;
+}
+.product-card,
+.craft-step,
+.quality-mark,
+.order-contact-card,
+.order-panel {
+  backface-visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .order-submit:hover { transform: translateY(-3px); }
+  .order-contact-call:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow-up-right-icon,
+  .footer-column > a,
+  .product-details > a,
+  .footer-brand img,
+  .faq-item summary {
+    transition: none !important;
+  }
+  .order-message-panel { animation: none !important; }
 }

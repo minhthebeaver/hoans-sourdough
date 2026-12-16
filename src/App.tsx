@@ -346,6 +346,14 @@ const content: Record<Language, {
   },
 };
 
+function ArrowUpRightIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`arrow-up-right-icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  );
+}
+
 function PhoneIcon({ className = '' }: { className?: string }) {
   return (
     <svg className={`phone-icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -776,7 +784,7 @@ export default function App() {
                 <span>{t.orderForm.noteLabel}</span>
                 <textarea name="orderNote" rows={3} maxLength={400} placeholder={t.orderForm.notePlaceholder} />
               </label>
-              <button className="button button-dark order-submit" type="submit">{t.orderForm.submit}<span aria-hidden="true">↗</span></button>
+              <button className="button button-dark order-submit" type="submit">{t.orderForm.submit}<ArrowUpRightIcon className="order-submit-icon" /></button>
               {orderMessage && (
                 <div className="order-message-panel" aria-live="polite">
                   <strong>{t.orderForm.generated}</strong>
@@ -803,17 +811,17 @@ export default function App() {
             <img src="/images/hoans-logo-mascot.webp" alt={t.accessibility.logo} />
             <div className="footer-brand-copy">
               <p>{t.footer.descriptionLine1}<br />{t.footer.descriptionLine2}</p>
-              <a className="footer-order-link" href="#dat-banh">{t.footer.orderLink}<span aria-hidden="true">↗</span></a>
+              <a className="footer-order-link" href="#dat-banh">{t.footer.orderLink}<ArrowUpRightIcon className="footer-order-icon" /></a>
             </div>
           </div>
-          <nav className="footer-column footer-explore" aria-label={t.footer.explore}>
+          <nav className="footer-column footer-explore" aria-label={t.footer.explore} data-reveal="up">
             <h4>{t.footer.explore}</h4>
             <a href="#cau-chuyen">{t.footer.storyLink}</a>
             <a href="#san-pham">{t.footer.productsLink}</a>
             <a href="#nghe-thuat">{t.footer.craftLink}</a>
             <a href="#faq">{t.footer.faqLink}</a>
           </nav>
-          <div className="footer-column footer-contact">
+          <div className="footer-column footer-contact" data-reveal="up">
             <h4>{t.footer.contact}</h4>
             <a className="footer-phone" href={`tel:${PHONE}`}><PhoneIcon />+84 903 004 854</a>
             <a className="footer-zalo" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer"><span>Zalo của Hoan</span><ExternalLinkIcon /></a>
