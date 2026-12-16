@@ -1721,3 +1721,416 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   .contact-number { font-size: 1.25rem; }
   .contact-card .button { padding-right: 12px; padding-left: 12px; }
 }
+
+
+/* Order guide, request form and FAQ — warm, editorial, practical */
+.order-guide {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 5% 0%, rgb(255 255 255 / 42%), transparent 42%),
+    #eee4d2;
+}
+.order-guide-heading,
+.faq-heading {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+.order-guide-heading h2,
+.faq-heading h2 {
+  margin: 15px 0;
+  color: #353e27;
+  font-size: clamp(2.5rem, 4.2vw, 3.65rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.order-guide-heading > p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #78674f;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.order-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 1160px;
+  margin: 0 auto 34px;
+}
+.order-flow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 0;
+  padding: 21px 20px;
+  border: 1px solid rgb(199 179 142 / 60%);
+  border-top: 2px solid #b58a4e;
+  background: rgb(248 242 231 / 78%);
+}
+.order-flow-number {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  border: 1px solid #c7ad80;
+  border-radius: 50%;
+  color: #986e38;
+  font: italic 1.1rem "Playfair Display", serif;
+}
+.order-flow-step h3 {
+  margin: 2px 0 6px;
+  color: #493720;
+  font: 500 1.15rem / 1.35 "Playfair Display", serif;
+}
+.order-flow-step p {
+  margin: 0;
+  color: #786950;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.order-panel {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(28px, 5vw, 66px);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 52px);
+  border: 1px solid #d6c5a4;
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 35%), transparent 45%),
+    #f8f2e7;
+  box-shadow: 12px 12px 0 rgb(191 167 125 / 48%);
+}
+.order-panel-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 0;
+}
+.order-panel-kicker {
+  color: #987344;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+}
+.order-panel-intro h3 {
+  margin: 18px 0 13px;
+  color: #343d27;
+  font: 500 clamp(1.8rem, 2.8vw, 2.4rem) / 1.18 "Playfair Display", serif;
+}
+.order-panel-intro > p {
+  margin: 0;
+  color: #77664f;
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+.order-panel-intro .order-panel-note {
+  margin-top: auto;
+  padding: 17px 0 0 15px;
+  border-left: 2px solid #b58a4e;
+  color: #8a7659;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+.order-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: #594730;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+.order-field input,
+.order-field select,
+.order-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  padding: 12px 14px;
+  border: 1px solid #d7c7a8;
+  border-radius: 0;
+  outline: none;
+  color: #403322;
+  background: #fffdf8;
+  font: 400 0.875rem / 1.5 "Be Vietnam Pro", sans-serif;
+  letter-spacing: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.order-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.order-field input::placeholder,
+.order-field textarea::placeholder {
+  color: #a3947c;
+  opacity: 1;
+}
+.order-field input:focus,
+.order-field select:focus,
+.order-field textarea:focus {
+  border-color: #9b7947;
+  background: #fffefa;
+  box-shadow: 0 0 0 3px rgb(184 137 72 / 12%);
+}
+.order-field small {
+  color: #907d62;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.order-field-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 14px;
+}
+.order-submit {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  cursor: pointer;
+  font: 600 0.8125rem / 1.4 "Be Vietnam Pro", sans-serif;
+}
+.order-submit span {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.order-message-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #d7c7a8;
+  background: #f2eadb;
+}
+.order-message-panel > strong {
+  color: #405033;
+  font: 500 1.05rem / 1.4 "Playfair Display", serif;
+}
+.order-message-preview {
+  width: 100%;
+  min-height: 160px;
+  padding: 12px;
+  border: 1px solid #d4c4a4;
+  color: #5f503c;
+  background: #fffdf8;
+  font: 400 0.8125rem / 1.7 "Be Vietnam Pro", sans-serif;
+  resize: vertical;
+}
+.order-message-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.order-message-actions .button {
+  display: inline-flex;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.order-message-panel > p,
+.order-message-panel > small,
+.order-status {
+  margin: 0;
+  color: #786950;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.order-message-panel > p {
+  color: #536342;
+  font-weight: 600;
+}
+.order-message-panel > small {
+  color: #8e7c60;
+}
+.order-status {
+  padding: 10px 0;
+}
+.faq-section {
+  background: #f8f2e7;
+}
+.faq-heading {
+  margin-bottom: 36px;
+}
+.faq-list {
+  max-width: 940px;
+  margin: 0 auto;
+  border-top: 1px solid #d8c8aa;
+}
+.faq-item {
+  border-bottom: 1px solid #d8c8aa;
+}
+.faq-item summary {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 28px;
+  gap: 13px;
+  align-items: center;
+  min-height: 76px;
+  padding: 15px 4px;
+  color: #403322;
+  cursor: pointer;
+  list-style: none;
+  font: 500 1.12rem / 1.45 "Playfair Display", serif;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-index {
+  color: #a27d49;
+  font: 600 0.6875rem / 1 "Be Vietnam Pro", sans-serif;
+  letter-spacing: 0.12em;
+}
+.faq-toggle {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #cbb894;
+  border-radius: 50%;
+}
+.faq-toggle::before,
+.faq-toggle::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 1px;
+  content: "";
+  background: #6a714d;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+.faq-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.faq-item[open] .faq-toggle::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+.faq-item summary:focus-visible {
+  outline: 2px solid #a2763e;
+  outline-offset: 3px;
+}
+.faq-answer {
+  padding: 0 56px 23px;
+  animation: faq-open 0.3s ease both;
+}
+.faq-answer p {
+  max-width: 760px;
+  margin: 0;
+  color: #75634a;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+@keyframes faq-open {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.faq-contact-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 28px 0 0;
+  color: #84735f;
+  font-size: 0.8125rem;
+}
+.faq-contact-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #596342;
+  font-weight: 600;
+}
+.faq-contact-note .external-link-icon {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 1050px) {
+  .nav { gap: 10px; }
+  .nav a { font-size: 0.75rem; }
+  .order-panel { grid-template-columns: minmax(210px, 0.65fr) minmax(0, 1.35fr); gap: 28px; }
+  .order-flow-step { padding: 18px 15px; gap: 11px; }
+}
+@media (max-width: 760px) {
+  .order-guide-heading,
+  .faq-heading {
+    margin-bottom: 29px;
+    text-align: left;
+  }
+  .order-guide-heading h2,
+  .faq-heading h2 {
+    font-size: clamp(2.25rem, 7.8vw, 2.85rem);
+  }
+  .order-guide-heading > p { font-size: 0.9375rem; line-height: 1.8; }
+  .order-flow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .order-flow-step {
+    align-items: center;
+    min-height: 88px;
+    padding: 16px 17px;
+  }
+  .order-flow-step h3 { font-size: 1.08rem; }
+  .order-flow-step p { font-size: 0.8125rem; }
+  .order-panel {
+    grid-template-columns: 1fr;
+    gap: 23px;
+    padding: 24px 19px;
+    box-shadow: 7px 7px 0 rgb(191 167 125 / 48%);
+  }
+  .order-panel-intro { padding: 0; }
+  .order-panel-intro h3 { margin: 13px 0 9px; font-size: 1.85rem; }
+  .order-panel-intro > p { font-size: 0.875rem; line-height: 1.8; }
+  .order-panel-intro .order-panel-note {
+    margin-top: 15px;
+    padding-top: 0;
+    font-size: 0.75rem;
+  }
+  .order-form { gap: 14px; }
+  .order-field-grid { gap: 10px; }
+  .order-field { font-size: 0.78125rem; }
+  .order-field input,
+  .order-field select,
+  .order-field textarea { font-size: 16px; }
+  .order-message-panel { padding: 13px; }
+  .order-message-actions { grid-template-columns: 1fr; }
+  .faq-item summary {
+    grid-template-columns: 30px minmax(0, 1fr) 26px;
+    gap: 9px;
+    min-height: 72px;
+    padding: 13px 0;
+    font-size: 1rem;
+  }
+  .faq-answer { padding: 0 35px 19px 39px; }
+  .faq-answer p { font-size: 0.875rem; line-height: 1.8; }
+  .faq-contact-note { justify-content: flex-start; line-height: 1.7; }
+}
+@media (max-width: 420px) {
+  .order-field-grid { grid-template-columns: 1fr; }
+  .order-panel { padding: 21px 16px; }
+  .order-message-actions .button { width: 100%; }
+  .faq-item summary { font-size: 0.9375rem; }
+  .faq-answer { padding-left: 34px; padding-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer { animation: none; }
+}

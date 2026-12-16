@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
 const PHONE = '+84903004854';
 
@@ -19,7 +19,7 @@ type Step = {
 
 const content: Record<Language, {
   announcement: [string, string, string];
-  nav: { home: string; story: string; products: string; craft: string; contact: string };
+  nav: { home: string; story: string; products: string; order: string; craft: string; faq: string; contact: string };
   call: string;
   hero: {
     eyebrow: string; titleLine: string; titleEmphasis: string; description: string;
@@ -39,6 +39,20 @@ const content: Record<Language, {
     eyebrow: string; titleLine: string; titleSecondLine: string; introduction: string;
     steps: Step[]; closingLeft: string; closingRight: string;
   };
+  orderGuide: {
+    eyebrow: string; title: string; description: string; steps: Step[];
+    note: string;
+  };
+  orderForm: {
+    title: string; description: string; nameLabel: string; namePlaceholder: string;
+    breadLabel: string; breadPlaceholder: string; quantityLabel: string;
+    dateLabel: string; dateHint: string; noteLabel: string; notePlaceholder: string;
+    submit: string; generated: string; copy: string; openZalo: string;
+    copied: string; copyFallback: string; sendReminder: string;
+  };
+  faq: {
+    eyebrow: string; title: string; items: { question: string; answer: string }[];
+  };
   manifesto: {
     eyebrow: string; titleLine: string; titleSecondLine: string; titleEmphasis: string;
     values: { title: string; description: string }[];
@@ -49,7 +63,7 @@ const content: Record<Language, {
   };
   footer: {
     descriptionLine1: string; descriptionLine2: string;
-    explore: string; storyLink: string; productsLink: string; craftLink: string;
+    explore: string; storyLink: string; productsLink: string; orderLink: string; craftLink: string; faqLink: string;
     contact: string; orderNote: string; copyright: string; tagline: string;
   };
   accessibility: { brand: string; logo: string; menuOpen: string; menuClose: string; language: string; call: string };
@@ -58,7 +72,7 @@ const content: Record<Language, {
 }> = {
   vi: {
     announcement: ['Bánh mì làm thủ công', 'Men tự nhiên', 'Nướng mới theo từng mẻ'],
-    nav: { home: 'Trang chủ', story: 'Câu chuyện', products: 'Sản phẩm', craft: 'Nghệ thuật làm bánh', contact: 'Liên hệ' },
+    nav: { home: 'Trang chủ', story: 'Câu chuyện', products: 'Sản phẩm', order: 'Đặt bánh', craft: 'Nghệ thuật làm bánh', faq: 'Hỏi đáp', contact: 'Liên hệ' },
     call: 'Gọi đặt bánh',
     hero: {
       eyebrow: 'Nghệ thuật của sự chậm rãi',
@@ -119,6 +133,48 @@ const content: Record<Language, {
       closingLeft: 'CHẬM RÃI TRONG CÁCH LÀM',
       closingRight: 'TRỌN VẸN TRONG HƯƠNG VỊ',
     },
+    orderGuide: {
+      eyebrow: 'ĐẶT BÁNH CÙNG HOAN',
+      title: 'Gửi lời nhắn, chọn ổ bánh yêu thích.',
+      description: 'Cho Hoan biết bạn đang quan tâm dòng bánh nào, số lượng và ngày mong muốn nhận. Hoan sẽ trao đổi lại để xác nhận thông tin trước khi chốt đơn.',
+      steps: [
+        { number: '01', title: 'Chọn dòng bánh', description: 'Chọn loại bánh bạn muốn thưởng thức.' },
+        { number: '02', title: 'Gửi yêu cầu', description: 'Điền số lượng, ngày mong muốn và ghi chú.' },
+        { number: '03', title: 'Hoan xác nhận', description: 'Trao đổi trực tiếp về giá và thời gian nhận bánh.' },
+      ],
+      note: 'Gửi yêu cầu chưa đồng nghĩa đơn hàng đã được xác nhận. Giá, tình trạng bánh và phương thức nhận sẽ được Hoan trao đổi trực tiếp.',
+    },
+    orderForm: {
+      title: 'Đặt bánh cùng Hoan',
+      description: 'Điền vài thông tin cơ bản. Website sẽ tạo sẵn tin nhắn để bạn sao chép và gửi cho Hoan qua Zalo.',
+      nameLabel: 'Tên của bạn',
+      namePlaceholder: 'Bạn muốn Hoan gọi mình là gì?',
+      breadLabel: 'Dòng bánh quan tâm',
+      breadPlaceholder: 'Chọn một dòng bánh',
+      quantityLabel: 'Số lượng',
+      dateLabel: 'Ngày mong muốn nhận',
+      dateHint: 'Ngày mong muốn, chưa phải lịch xác nhận.',
+      noteLabel: 'Ghi chú thêm',
+      notePlaceholder: 'Điều bạn muốn trao đổi với Hoan (không bắt buộc)',
+      submit: 'Tạo tin nhắn đặt bánh',
+      generated: 'Tin nhắn của bạn đã sẵn sàng.',
+      copy: 'Sao chép tin nhắn',
+      openZalo: 'Mở Zalo',
+      copied: 'Đã sao chép. Mở Zalo và dán tin nhắn để gửi cho Hoan.',
+      copyFallback: 'Chưa thể tự sao chép trên trình duyệt này. Chạm vào nội dung bên dưới để chọn và sao chép.',
+      sendReminder: 'Sau khi mở Zalo, hãy dán tin nhắn vào cuộc trò chuyện với Hoan. Đơn chỉ được xác nhận sau khi hai bên trao đổi.',
+    },
+    faq: {
+      eyebrow: 'THÔNG TIN ĐẶT BÁNH',
+      title: 'Một vài điều bạn có thể muốn biết.',
+      items: [
+        { question: 'Làm thế nào để đặt bánh?', answer: 'Chọn dòng bánh, số lượng và ngày mong muốn trong form. Sao chép tin nhắn được tạo sẵn, mở Zalo và gửi cho Hoan. Hoan sẽ trao đổi lại để xác nhận yêu cầu.' },
+        { question: 'Giá bánh là bao nhiêu?', answer: 'Giá chưa được niêm yết trên website. Hãy gửi tên dòng bánh và số lượng bạn quan tâm để Hoan tư vấn thông tin cụ thể.' },
+        { question: 'Cần đặt bánh trước bao lâu?', answer: 'Thời gian chuẩn bị phụ thuộc lịch nướng và tình trạng bánh của từng mẻ. Bạn hãy cho Hoan biết ngày mong muốn để được xác nhận.' },
+        { question: 'Có thể nhận bánh vào ngày nào và bằng cách nào?', answer: 'Ngày nhận và phương thức nhận cần được Hoan xác nhận trực tiếp theo tình trạng bánh và lịch từng mẻ.' },
+        { question: 'Tôi muốn hỏi về thành phần hoặc nguyên liệu gây dị ứng thì sao?', answer: 'Thành phần có thể khác nhau theo từng dòng bánh. Nếu bạn cần tránh một nguyên liệu nào đó, hãy nhắn Hoan xác nhận cụ thể trước khi đặt.' },
+      ],
+    },
     manifesto: {
       eyebrow: 'Điều Hoan tin tưởng',
       titleLine: 'Vị ngon chân thật',
@@ -143,7 +199,7 @@ const content: Record<Language, {
     footer: {
       descriptionLine1: 'Bánh mì men tự nhiên làm thủ công.',
       descriptionLine2: 'Chậm rãi trong cách làm, trọn vẹn trong hương vị.',
-      explore: 'KHÁM PHÁ', storyLink: 'Câu chuyện của Hoan', productsLink: 'Những dòng bánh', craftLink: 'Nghệ thuật làm bánh',
+      explore: 'KHÁM PHÁ', storyLink: 'Câu chuyện của Hoan', productsLink: 'Những dòng bánh', orderLink: 'Đặt bánh', craftLink: 'Nghệ thuật làm bánh', faqLink: 'Câu hỏi thường gặp',
       contact: 'LIÊN HỆ', orderNote: 'Liên hệ đặt bánh.',
       copyright: 'BẢO LƯU MỌI QUYỀN.', tagline: 'LÀM THỦ CÔNG · MEN TỰ NHIÊN · NƯỚNG MỚI',
     },
@@ -153,7 +209,7 @@ const content: Record<Language, {
   },
   en: {
     announcement: ['Handcrafted sourdough', 'Naturally leavened', 'Freshly baked in small batches'],
-    nav: { home: 'Home', story: 'Our story', products: 'Breads', craft: 'The craft', contact: 'Contact' },
+    nav: { home: 'Home', story: 'Our story', products: 'Breads', order: 'Order', craft: 'The craft', faq: 'FAQs', contact: 'Contact' },
     call: 'Call to order',
     hero: {
       eyebrow: 'The art of taking it slow',
@@ -214,6 +270,48 @@ const content: Record<Language, {
       closingLeft: 'SLOW IN THE MAKING',
       closingRight: 'FULL OF FLAVOUR',
     },
+    orderGuide: {
+      eyebrow: 'ORDER WITH HOAN',
+      title: 'Choose your loaf. Send a note.',
+      description: 'Tell Hoan which bread you are interested in, how many you need and your preferred date. Hoan will get back to confirm the details before an order is finalised.',
+      steps: [
+        { number: '01', title: 'Choose your bread', description: 'Select the loaf you would like to enjoy.' },
+        { number: '02', title: 'Send a request', description: 'Share the quantity, preferred date and a note.' },
+        { number: '03', title: 'Hoan confirms', description: 'Discuss the price and collection details directly.' },
+      ],
+      note: 'Sending a request does not confirm an order. Hoan will discuss pricing, availability and collection arrangements with you directly.',
+    },
+    orderForm: {
+      title: 'Make an enquiry with Hoan',
+      description: 'Share a few details. The website will prepare a message for you to copy and send to Hoan on Zalo.',
+      nameLabel: 'Your name',
+      namePlaceholder: 'What should Hoan call you?',
+      breadLabel: 'Bread selection',
+      breadPlaceholder: 'Choose a bread',
+      quantityLabel: 'Quantity',
+      dateLabel: 'Preferred date',
+      dateHint: 'A preferred date, not a confirmed booking.',
+      noteLabel: 'Additional note',
+      notePlaceholder: 'Anything you would like to ask Hoan (optional)',
+      submit: 'Create order message',
+      generated: 'Your message is ready.',
+      copy: 'Copy message',
+      openZalo: 'Open Zalo',
+      copied: 'Copied. Open Zalo and paste the message to Hoan.',
+      copyFallback: 'Automatic copying is unavailable in this browser. Tap the message below to select and copy it.',
+      sendReminder: 'After opening Zalo, paste the message into your chat with Hoan. Your order is confirmed only after you have agreed on the details.',
+    },
+    faq: {
+      eyebrow: 'ORDER INFORMATION',
+      title: 'A few things you may like to know.',
+      items: [
+        { question: 'How do I place an order?', answer: 'Choose a bread, quantity and preferred date in the form. Copy the prepared message, open Zalo and send it to Hoan. Hoan will follow up to confirm your request.' },
+        { question: 'How much does the bread cost?', answer: 'Prices are not listed on the website. Send Hoan the bread selection and quantity you are interested in to receive the details.' },
+        { question: 'How far in advance should I order?', answer: 'Preparation depends on the bake schedule and availability of each batch. Share your preferred date with Hoan so it can be confirmed.' },
+        { question: 'When and how can I receive my bread?', answer: 'The date and collection arrangement need to be confirmed directly with Hoan based on the batch and availability.' },
+        { question: 'Can I ask about ingredients or allergens?', answer: 'Ingredients may differ by bread selection. If you need to avoid a particular ingredient, please confirm the details with Hoan before ordering.' },
+      ],
+    },
     manifesto: {
       eyebrow: 'What we believe',
       titleLine: 'Honest flavour',
@@ -238,7 +336,7 @@ const content: Record<Language, {
     footer: {
       descriptionLine1: 'Handcrafted, naturally leavened bread.',
       descriptionLine2: 'Slow in the making, full of flavour.',
-      explore: 'EXPLORE', storyLink: 'Meet Hoan', productsLink: 'Our breads', craftLink: 'The craft',
+      explore: 'EXPLORE', storyLink: 'Meet Hoan', productsLink: 'Our breads', orderLink: 'Order with Hoan', craftLink: 'The craft', faqLink: 'FAQs',
       contact: 'CONTACT', orderNote: 'Order by phone.',
       copyright: 'ALL RIGHTS RESERVED.', tagline: 'HANDCRAFTED · NATURAL STARTER · FRESHLY BAKED',
     },
@@ -329,7 +427,9 @@ function Header({ lang, onChange, t }: { lang: Language; onChange: (language: La
     ['#trang-chu', t.nav.home],
     ['#cau-chuyen', t.nav.story],
     ['#san-pham', t.nav.products],
+    ['#dat-banh', t.nav.order],
     ['#nghe-thuat', t.nav.craft],
+    ['#faq', t.nav.faq],
     ['#lien-he', t.nav.contact],
   ];
 
@@ -375,6 +475,9 @@ export default function App() {
     }
   });
   const [showMobileOrder, setShowMobileOrder] = useState(false);
+  const [selectedBreadIndex, setSelectedBreadIndex] = useState('');
+  const [orderMessage, setOrderMessage] = useState('');
+  const [orderNotice, setOrderNotice] = useState('');
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -404,6 +507,53 @@ export default function App() {
   }, [showMobileOrder]);
 
   const t = content[lang];
+
+  const createOrderMessage = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const customerName = String(formData.get('customerName') ?? '').trim();
+    const quantity = String(formData.get('quantity') ?? '').trim();
+    const requestedDate = String(formData.get('requestedDate') ?? '').trim();
+    const note = String(formData.get('orderNote') ?? '').trim();
+    const selectedBread = t.products.items[Number(selectedBreadIndex)];
+    if (!customerName || !selectedBread || !quantity) return;
+
+    const dateLabel = requestedDate
+      ? new Date(`${requestedDate}T00:00:00`).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB')
+      : (lang === 'vi' ? 'Linh hoạt / sẽ trao đổi' : 'Flexible / to discuss');
+    const message = lang === 'vi'
+      ? [
+          'Chào Hoan, mình muốn hỏi đặt bánh với thông tin sau:',
+          `Tên: ${customerName}`,
+          `Dòng bánh: ${selectedBread.name}`,
+          `Số lượng: ${quantity}`,
+          `Ngày mong muốn nhận: ${dateLabel}`,
+          `Ghi chú: ${note || 'Không có'}`,
+          'Nhờ Hoan tư vấn giá, tình trạng bánh và xác nhận thời gian nhận giúp mình nhé.'
+        ].join('\\n')
+      : [
+          'Hi Hoan, I would like to enquire about an order:',
+          `Name: ${customerName}`,
+          `Bread: ${selectedBread.name}`,
+          `Quantity: ${quantity}`,
+          `Preferred date: ${dateLabel}`,
+          `Note: ${note || 'None'}`,
+          'Could you please confirm the price, availability and collection details?'
+        ].join('\\n');
+    setOrderMessage(message);
+    setOrderNotice(t.orderForm.generated);
+  };
+
+  const copyOrderMessage = async () => {
+    if (!orderMessage) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(orderMessage);
+      setOrderNotice(t.orderForm.copied);
+    } catch {
+      setOrderNotice(t.orderForm.copyFallback);
+    }
+  };
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -516,12 +666,78 @@ export default function App() {
                 <div className="product-details">
                   <h3>{product.name}</h3>
                   <p>{product.note}</p>
-                  <a href={`tel:${PHONE}`}><PhoneIcon />{t.products.cta}</a>
+                  <a href="#dat-banh" onClick={() => { setSelectedBreadIndex(String(index)); setOrderMessage(""); setOrderNotice(""); }}><PhoneIcon />{t.products.cta}</a>
                 </div>
               </article>
             ))}
           </div>
           <p className="product-footnote">{t.products.footnote}</p>
+        </section>
+
+        <section className="order-guide section" id="dat-banh">
+          <div className="order-guide-heading" data-reveal="up">
+            <Eyebrow>{t.orderGuide.eyebrow}</Eyebrow>
+            <h2>{t.orderGuide.title}</h2>
+            <p>{t.orderGuide.description}</p>
+          </div>
+          <div className="order-flow">
+            {t.orderGuide.steps.map((step, index) => (
+              <article className="order-flow-step" key={step.number} data-reveal="up">
+                <span className="order-flow-number">{step.number}</span>
+                <div><h3>{step.title}</h3><p>{step.description}</p></div>
+              </article>
+            ))}
+          </div>
+          <div className="order-panel" data-reveal="up">
+            <div className="order-panel-intro">
+              <span className="order-panel-kicker">{lang === 'vi' ? 'MỘT LỜI NHẮN NHỎ' : 'A NOTE TO HOAN'}</span>
+              <h3>{t.orderForm.title}</h3>
+              <p>{t.orderForm.description}</p>
+              <p className="order-panel-note">{t.orderGuide.note}</p>
+            </div>
+            <form className="order-form" onSubmit={createOrderMessage} onChange={() => { setOrderMessage(''); setOrderNotice(''); }}>
+              <label className="order-field">
+                <span>{t.orderForm.nameLabel}</span>
+                <input name="customerName" type="text" autoComplete="name" maxLength={70} placeholder={t.orderForm.namePlaceholder} required />
+              </label>
+              <label className="order-field">
+                <span>{t.orderForm.breadLabel}</span>
+                <select name="bread" value={selectedBreadIndex} onChange={(event) => setSelectedBreadIndex(event.target.value)} required>
+                  <option value="">{t.orderForm.breadPlaceholder}</option>
+                  {t.products.items.map((product, index) => <option value={String(index)} key={product.name}>{product.name}</option>)}
+                </select>
+              </label>
+              <div className="order-field-grid">
+                <label className="order-field">
+                  <span>{t.orderForm.quantityLabel}</span>
+                  <input name="quantity" type="number" inputMode="numeric" min="1" step="1" defaultValue="1" required />
+                </label>
+                <label className="order-field">
+                  <span>{t.orderForm.dateLabel}</span>
+                  <input name="requestedDate" type="date" />
+                  <small>{t.orderForm.dateHint}</small>
+                </label>
+              </div>
+              <label className="order-field">
+                <span>{t.orderForm.noteLabel}</span>
+                <textarea name="orderNote" rows={3} maxLength={400} placeholder={t.orderForm.notePlaceholder} />
+              </label>
+              <button className="button button-dark order-submit" type="submit">{t.orderForm.submit}<span aria-hidden="true">↗</span></button>
+              {orderMessage && (
+                <div className="order-message-panel" aria-live="polite">
+                  <strong>{t.orderForm.generated}</strong>
+                  <textarea className="order-message-preview" rows={7} readOnly value={orderMessage} onFocus={(event) => event.currentTarget.select()} aria-label={lang === 'vi' ? 'Nội dung tin nhắn đặt bánh' : 'Order message'} />
+                  <div className="order-message-actions">
+                    <button className="button button-light" type="button" onClick={copyOrderMessage}>{t.orderForm.copy}</button>
+                    <a className="button button-dark" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.orderForm.openZalo}<ExternalLinkIcon /></a>
+                  </div>
+                  <p>{orderNotice || t.orderForm.sendReminder}</p>
+                  <small>{t.orderForm.sendReminder}</small>
+                </div>
+              )}
+              {!orderMessage && orderNotice && <p className="order-status" role="status">{orderNotice}</p>}
+            </form>
+          </div>
         </section>
 
         <section className="craft section" id="nghe-thuat">
@@ -551,6 +767,26 @@ export default function App() {
           </div>
         </section>
 
+        <section className="faq-section section" id="faq">
+          <div className="faq-heading" data-reveal="up">
+            <Eyebrow>{t.faq.eyebrow}</Eyebrow>
+            <h2>{t.faq.title}</h2>
+          </div>
+          <div className="faq-list" data-reveal="up">
+            {t.faq.items.map((item, index) => (
+              <details className="faq-item" key={item.question}>
+                <summary>
+                  <span className="faq-index">0{index + 1}</span>
+                  <span>{item.question}</span>
+                  <span className="faq-toggle" aria-hidden="true"></span>
+                </summary>
+                <div className="faq-answer"><p>{item.answer}</p></div>
+              </details>
+            ))}
+          </div>
+          <p className="faq-contact-note">{lang === 'vi' ? 'Bạn vẫn còn điều muốn hỏi?' : 'Still have a question?'} <a href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{lang === 'vi' ? 'Nhắn Hoan qua Zalo' : 'Message Hoan on Zalo'} <ExternalLinkIcon /></a></p>
+        </section>
+
         <section className="contact section" id="lien-he">
           <div className="contact-copy" data-reveal="left">
             <Eyebrow>{t.contact.eyebrow}</Eyebrow>
@@ -576,7 +812,9 @@ export default function App() {
             <h4>{t.footer.explore}</h4>
             <a href="#cau-chuyen">{t.footer.storyLink}</a>
             <a href="#san-pham">{t.footer.productsLink}</a>
+            <a href="#dat-banh">{t.footer.orderLink}</a>
             <a href="#nghe-thuat">{t.footer.craftLink}</a>
+            <a href="#faq">{t.footer.faqLink}</a>
           </div>
           <div>
             <h4>{t.footer.contact}</h4>
