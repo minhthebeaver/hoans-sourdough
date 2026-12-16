@@ -19,7 +19,7 @@ type Step = {
 
 const content: Record<Language, {
   announcement: [string, string, string];
-  nav: { home: string; story: string; products: string; order: string; craft: string; faq: string; contact: string };
+  nav: { home: string; story: string; products: string; craft: string; faq: string; order: string };
   call: string;
   hero: {
     eyebrow: string; titleLine: string; titleEmphasis: string; description: string;
@@ -72,7 +72,7 @@ const content: Record<Language, {
 }> = {
   vi: {
     announcement: ['Bánh mì làm thủ công', 'Men tự nhiên', 'Nướng mới theo từng mẻ'],
-    nav: { home: 'Trang chủ', story: 'Câu chuyện', products: 'Sản phẩm', order: 'Đặt bánh', craft: 'Nghệ thuật làm bánh', faq: 'Hỏi đáp', contact: 'Liên hệ' },
+    nav: { home: 'Trang chủ', story: 'Câu chuyện', products: 'Sản phẩm', craft: 'Nghệ thuật làm bánh', faq: 'Hỏi đáp', order: 'Đặt bánh' },
     call: 'Gọi đặt bánh',
     hero: {
       eyebrow: 'Nghệ thuật của sự chậm rãi',
@@ -135,8 +135,8 @@ const content: Record<Language, {
     },
     orderGuide: {
       eyebrow: 'ĐẶT BÁNH CÙNG HOAN',
-      title: 'Gửi lời nhắn, chọn ổ bánh yêu thích.',
-      description: 'Cho Hoan biết bạn đang quan tâm dòng bánh nào, số lượng và ngày mong muốn nhận. Hoan sẽ trao đổi lại để xác nhận thông tin trước khi chốt đơn.',
+      title: 'Một ổ bánh ngon, bắt đầu từ một lời nhắn.',
+      description: 'Chọn dòng bánh, chia sẻ số lượng và ngày mong muốn nhận. Hoan sẽ trao đổi trực tiếp để xác nhận các chi tiết trước khi chốt đơn.'
       steps: [
         { number: '01', title: 'Chọn dòng bánh', description: 'Chọn loại bánh bạn muốn thưởng thức.' },
         { number: '02', title: 'Gửi yêu cầu', description: 'Điền số lượng, ngày mong muốn và ghi chú.' },
@@ -209,7 +209,7 @@ const content: Record<Language, {
   },
   en: {
     announcement: ['Handcrafted sourdough', 'Naturally leavened', 'Freshly baked in small batches'],
-    nav: { home: 'Home', story: 'Our story', products: 'Breads', order: 'Order', craft: 'The craft', faq: 'FAQs', contact: 'Contact' },
+    nav: { home: 'Home', story: 'Our story', products: 'Breads', craft: 'The craft', faq: 'FAQs', order: 'Order' },
     call: 'Call to order',
     hero: {
       eyebrow: 'The art of taking it slow',
@@ -272,8 +272,8 @@ const content: Record<Language, {
     },
     orderGuide: {
       eyebrow: 'ORDER WITH HOAN',
-      title: 'Choose your loaf. Send a note.',
-      description: 'Tell Hoan which bread you are interested in, how many you need and your preferred date. Hoan will get back to confirm the details before an order is finalised.',
+      title: 'A good loaf begins with a note.'
+      description: 'Choose your bread, share the quantity and preferred date. Hoan will get in touch to confirm the details before an order is finalised.'
       steps: [
         { number: '01', title: 'Choose your bread', description: 'Select the loaf you would like to enjoy.' },
         { number: '02', title: 'Send a request', description: 'Share the quantity, preferred date and a note.' },
@@ -427,10 +427,9 @@ function Header({ lang, onChange, t }: { lang: Language; onChange: (language: La
     ['#trang-chu', t.nav.home],
     ['#cau-chuyen', t.nav.story],
     ['#san-pham', t.nav.products],
-    ['#dat-banh', t.nav.order],
     ['#nghe-thuat', t.nav.craft],
     ['#faq', t.nav.faq],
-    ['#lien-he', t.nav.contact],
+    ['#dat-banh', t.nav.order],
   ];
 
   return (
@@ -481,7 +480,7 @@ export default function App() {
 
   useEffect(() => {
     const updateVisibility = () => {
-      const contactCard = document.querySelector<HTMLElement>('.contact-card');
+      const contactCard = document.querySelector<HTMLElement>('.order-contact-card');
       const contactReached = contactCard
         ? contactCard.getBoundingClientRect().top <= window.innerHeight * 0.58
         : false;
@@ -674,72 +673,6 @@ export default function App() {
           <p className="product-footnote">{t.products.footnote}</p>
         </section>
 
-        <section className="order-guide section" id="dat-banh">
-          <div className="order-guide-heading" data-reveal="up">
-            <Eyebrow>{t.orderGuide.eyebrow}</Eyebrow>
-            <h2>{t.orderGuide.title}</h2>
-            <p>{t.orderGuide.description}</p>
-          </div>
-          <div className="order-flow">
-            {t.orderGuide.steps.map((step, index) => (
-              <article className="order-flow-step" key={step.number} data-reveal="up">
-                <span className="order-flow-number">{step.number}</span>
-                <div><h3>{step.title}</h3><p>{step.description}</p></div>
-              </article>
-            ))}
-          </div>
-          <div className="order-panel" data-reveal="up">
-            <div className="order-panel-intro">
-              <span className="order-panel-kicker">{lang === 'vi' ? 'MỘT LỜI NHẮN NHỎ' : 'A NOTE TO HOAN'}</span>
-              <h3>{t.orderForm.title}</h3>
-              <p>{t.orderForm.description}</p>
-              <p className="order-panel-note">{t.orderGuide.note}</p>
-            </div>
-            <form className="order-form" onSubmit={createOrderMessage} onChange={() => { setOrderMessage(''); setOrderNotice(''); }}>
-              <label className="order-field">
-                <span>{t.orderForm.nameLabel}</span>
-                <input name="customerName" type="text" autoComplete="name" maxLength={70} placeholder={t.orderForm.namePlaceholder} required />
-              </label>
-              <label className="order-field">
-                <span>{t.orderForm.breadLabel}</span>
-                <select name="bread" value={selectedBreadIndex} onChange={(event) => setSelectedBreadIndex(event.target.value)} required>
-                  <option value="">{t.orderForm.breadPlaceholder}</option>
-                  {t.products.items.map((product, index) => <option value={String(index)} key={product.name}>{product.name}</option>)}
-                </select>
-              </label>
-              <div className="order-field-grid">
-                <label className="order-field">
-                  <span>{t.orderForm.quantityLabel}</span>
-                  <input name="quantity" type="number" inputMode="numeric" min="1" step="1" defaultValue="1" required />
-                </label>
-                <label className="order-field">
-                  <span>{t.orderForm.dateLabel}</span>
-                  <input name="requestedDate" type="date" />
-                  <small>{t.orderForm.dateHint}</small>
-                </label>
-              </div>
-              <label className="order-field">
-                <span>{t.orderForm.noteLabel}</span>
-                <textarea name="orderNote" rows={3} maxLength={400} placeholder={t.orderForm.notePlaceholder} />
-              </label>
-              <button className="button button-dark order-submit" type="submit">{t.orderForm.submit}<span aria-hidden="true">↗</span></button>
-              {orderMessage && (
-                <div className="order-message-panel" aria-live="polite">
-                  <strong>{t.orderForm.generated}</strong>
-                  <textarea className="order-message-preview" rows={7} readOnly value={orderMessage} onFocus={(event) => event.currentTarget.select()} aria-label={lang === 'vi' ? 'Nội dung tin nhắn đặt bánh' : 'Order message'} />
-                  <div className="order-message-actions">
-                    <button className="button button-light" type="button" onClick={copyOrderMessage}>{t.orderForm.copy}</button>
-                    <a className="button button-dark" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.orderForm.openZalo}<ExternalLinkIcon /></a>
-                  </div>
-                  <p>{orderNotice || t.orderForm.sendReminder}</p>
-                  <small>{t.orderForm.sendReminder}</small>
-                </div>
-              )}
-              {!orderMessage && orderNotice && <p className="order-status" role="status">{orderNotice}</p>}
-            </form>
-          </div>
-        </section>
-
         <section className="craft section" id="nghe-thuat">
           <div className="craft-heading" data-reveal="left">
             <div><Eyebrow>{t.craft.eyebrow}</Eyebrow><h2>{t.craft.titleLine}<br />{t.craft.titleSecondLine}</h2></div>
@@ -784,22 +717,84 @@ export default function App() {
               </details>
             ))}
           </div>
-          <p className="faq-contact-note">{lang === 'vi' ? 'Bạn vẫn còn điều muốn hỏi?' : 'Still have a question?'} <a href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{lang === 'vi' ? 'Nhắn Hoan qua Zalo' : 'Message Hoan on Zalo'} <ExternalLinkIcon /></a></p>
         </section>
 
-        <section className="contact section" id="lien-he">
-          <div className="contact-copy" data-reveal="left">
-            <Eyebrow>{t.contact.eyebrow}</Eyebrow>
-            <h2>{t.contact.titleLine}<br />{t.contact.titleSecondLine}</h2>
-            <p>{t.contact.description}</p>
+        <section className="order-guide section" id="dat-banh">
+          <div className="order-guide-heading" data-reveal="up">
+            <Eyebrow>{t.orderGuide.eyebrow}</Eyebrow>
+            <h2>{t.orderGuide.title}</h2>
+            <p>{t.orderGuide.description}</p>
           </div>
-          <div className="contact-card" data-reveal="right">
-            <span className="contact-label">{t.contact.label}</span>
-            <a className="contact-number" href={`tel:${PHONE}`}><PhoneIcon />+84 903 004 854</a>
-            <a className="button button-dark" href={`tel:${PHONE}`}><PhoneIcon />{t.contact.callCta}</a>
-            <a className="zalo-link" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.contact.zalo} <ExternalLinkIcon /></a>
+          <div className="order-flow">
+            {t.orderGuide.steps.map((step, index) => (
+              <article className="order-flow-step" key={step.number} data-reveal="up">
+                <span className="order-flow-number">{step.number}</span>
+                <div><h3>{step.title}</h3><p>{step.description}</p></div>
+              </article>
+            ))}
+          </div>
+          <div className="order-panel" data-reveal="up">
+            <aside className="order-contact-card" id="lien-he" data-reveal="left">
+              <span className="order-contact-kicker">{t.contact.label}</span>
+              <h3>{t.contact.titleLine}<br />{t.contact.titleSecondLine}</h3>
+              <p>{t.contact.description}</p>
+              <a className="order-contact-number" href={`tel:${PHONE}`}><PhoneIcon />+84 903 004 854</a>
+              <a className="order-contact-call" href={`tel:${PHONE}`}><PhoneIcon />{t.contact.callCta}</a>
+              <a className="order-contact-zalo" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.contact.zalo}<ExternalLinkIcon /></a>
+              <p className="order-contact-note">{t.orderGuide.note}</p>
+            </aside>
+            <div className="order-form-area">
+              <div className="order-form-heading">
+                <span className="order-panel-kicker">{lang === 'vi' ? 'GỬI YÊU CẦU ĐẶT BÁNH' : 'SEND AN ORDER REQUEST'}</span>
+                <h3>{t.orderForm.title}</h3>
+                <p>{t.orderForm.description}</p>
+              </div>
+              <form className="order-form" onSubmit={createOrderMessage} onChange={() => { setOrderMessage(''); setOrderNotice(''); }}>
+              <label className="order-field">
+                <span>{t.orderForm.nameLabel}</span>
+                <input name="customerName" type="text" autoComplete="name" maxLength={70} placeholder={t.orderForm.namePlaceholder} required />
+              </label>
+              <label className="order-field">
+                <span>{t.orderForm.breadLabel}</span>
+                <select name="bread" value={selectedBreadIndex} onChange={(event) => setSelectedBreadIndex(event.target.value)} required>
+                  <option value="">{t.orderForm.breadPlaceholder}</option>
+                  {t.products.items.map((product, index) => <option value={String(index)} key={product.name}>{product.name}</option>)}
+                </select>
+              </label>
+              <div className="order-field-grid">
+                <label className="order-field">
+                  <span>{t.orderForm.quantityLabel}</span>
+                  <input name="quantity" type="number" inputMode="numeric" min="1" step="1" defaultValue="1" required />
+                </label>
+                <label className="order-field">
+                  <span>{t.orderForm.dateLabel}</span>
+                  <input name="requestedDate" type="date" />
+                  <small>{t.orderForm.dateHint}</small>
+                </label>
+              </div>
+              <label className="order-field">
+                <span>{t.orderForm.noteLabel}</span>
+                <textarea name="orderNote" rows={3} maxLength={400} placeholder={t.orderForm.notePlaceholder} />
+              </label>
+              <button className="button button-dark order-submit" type="submit">{t.orderForm.submit}<span aria-hidden="true">↗</span></button>
+              {orderMessage && (
+                <div className="order-message-panel" aria-live="polite">
+                  <strong>{t.orderForm.generated}</strong>
+                  <textarea className="order-message-preview" rows={7} readOnly value={orderMessage} onFocus={(event) => event.currentTarget.select()} aria-label={lang === 'vi' ? 'Nội dung tin nhắn đặt bánh' : 'Order message'} />
+                  <div className="order-message-actions">
+                    <button className="button button-light" type="button" onClick={copyOrderMessage}>{t.orderForm.copy}</button>
+                    <a className="button button-dark" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">{t.orderForm.openZalo}<ExternalLinkIcon /></a>
+                  </div>
+                  <p>{orderNotice || t.orderForm.sendReminder}</p>
+                  <small>{t.orderForm.sendReminder}</small>
+                </div>
+              )}
+              {!orderMessage && orderNotice && <p className="order-status" role="status">{orderNotice}</p>}
+            </form>
+            </div>
           </div>
         </section>
+
       </main>
 
       <footer className="footer">
@@ -812,9 +807,9 @@ export default function App() {
             <h4>{t.footer.explore}</h4>
             <a href="#cau-chuyen">{t.footer.storyLink}</a>
             <a href="#san-pham">{t.footer.productsLink}</a>
-            <a href="#dat-banh">{t.footer.orderLink}</a>
             <a href="#nghe-thuat">{t.footer.craftLink}</a>
             <a href="#faq">{t.footer.faqLink}</a>
+            <a href="#dat-banh">{t.footer.orderLink}</a>
           </div>
           <div>
             <h4>{t.footer.contact}</h4>

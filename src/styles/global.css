@@ -2134,3 +2134,186 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
 @media (prefers-reduced-motion: reduce) {
   .faq-answer { animation: none; }
 }
+
+
+/* Consolidated ordering destination: FAQ -> Order & Contact */
+.order-panel {
+  grid-template-columns: minmax(260px, 0.76fr) minmax(0, 1.24fr);
+  align-items: stretch;
+  gap: clamp(22px, 3vw, 38px);
+  padding: clamp(20px, 2.5vw, 30px);
+}
+.order-contact-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(25px, 3vw, 36px);
+  color: #f8f2e7;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(255 255 255 / 9%), transparent 48%),
+    #35402a;
+  box-shadow: inset 0 0 0 1px rgb(248 242 231 / 10%);
+}
+.order-contact-kicker {
+  color: #d6bb8b;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.order-contact-card h3 {
+  margin: 17px 0 12px;
+  color: #fbf5e9;
+  font: 500 clamp(1.65rem, 2.5vw, 2.15rem) / 1.2 "Playfair Display", serif;
+  text-wrap: balance;
+}
+.order-contact-card > p {
+  margin: 0;
+  color: #d5cfbd;
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+.order-contact-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 26px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid rgb(214 187 139 / 32%);
+  color: #f8f2e7;
+  font: 500 clamp(1.35rem, 2vw, 1.7rem) / 1.3 "Playfair Display", serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.order-contact-number .phone-icon {
+  width: 17px; height: 17px; flex: 0 0 17px; stroke: #d6bb8b;
+}
+.order-contact-call {
+  display: inline-flex;
+  width: 100%;
+  min-height: 51px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 21px;
+  padding: 12px 16px;
+  color: #35402a;
+  background: #f2e7d3;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.order-contact-call:hover { background: #fff9ec; transform: translateY(-2px); }
+.order-contact-call .phone-icon { width: 16px; height: 16px; flex: 0 0 16px; }
+.order-contact-zalo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 8px;
+  min-height: 47px;
+  margin-top: 7px;
+  padding: 10px 8px;
+  color: #f1dfbd;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.order-contact-zalo:hover { color: #fff; }
+.order-contact-zalo .external-link-icon { width: 14px; height: 14px; flex: 0 0 14px; }
+.order-contact-card .order-contact-note {
+  margin-top: auto;
+  padding-top: 20px;
+  color: #c8c2af;
+  font-size: 0.75rem;
+  line-height: 1.75;
+}
+.order-form-area {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(4px, 1.1vw, 14px) clamp(4px, 1.3vw, 17px);
+}
+.order-form-heading { margin-bottom: 21px; }
+.order-form-heading .order-panel-kicker {
+  display: block;
+  color: #987344;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.order-form-heading h3 {
+  margin: 10px 0 7px;
+  color: #353e27;
+  font: 500 clamp(1.6rem, 2.4vw, 2rem) / 1.2 "Playfair Display", serif;
+}
+.order-form-heading p { margin: 0; color: #77664f; font-size: 0.8125rem; line-height: 1.75; }
+.order-form { gap: 14px; }
+
+@media (max-width: 1050px) {
+  .nav { gap: 12px; }
+  .nav a { font-size: 0.75rem; }
+  .order-panel {
+    grid-template-columns: minmax(230px, 0.78fr) minmax(0, 1.22fr);
+    gap: 19px;
+  }
+  .order-contact-card { padding: 23px 19px; }
+  .order-form-area { padding-right: 2px; padding-left: 2px; }
+}
+@media (max-width: 920px) {
+  .order-panel { grid-template-columns: 1fr; gap: 22px; }
+  .order-contact-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 0.8fr);
+    column-gap: 25px;
+    align-items: start;
+    padding: 26px;
+  }
+  .order-contact-kicker,
+  .order-contact-card h3,
+  .order-contact-card > p:first-of-type { grid-column: 1; }
+  .order-contact-number,
+  .order-contact-call,
+  .order-contact-zalo { grid-column: 2; }
+  .order-contact-number { grid-row: 1 / span 2; margin-top: 4px; }
+  .order-contact-call { grid-row: 3; margin-top: 15px; }
+  .order-contact-zalo { grid-row: 4; }
+  .order-contact-card .order-contact-note {
+    grid-column: 1 / -1;
+    margin-top: 15px;
+    padding-top: 14px;
+    border-top: 1px solid rgb(214 187 139 / 23%);
+  }
+  .order-form-area { padding: 8px 7px 4px; }
+}
+@media (max-width: 760px) {
+  .order-panel { grid-template-columns: 1fr; gap: 19px; padding: 17px; }
+  .order-contact-card { display: flex; padding: 23px 20px 19px; }
+  .order-contact-card h3 { margin: 12px 0 9px; font-size: 1.8rem; }
+  .order-contact-card > p { font-size: 0.8125rem; }
+  .order-contact-number { margin-top: 21px; padding-bottom: 15px; font-size: 1.5rem; }
+  .order-contact-call { min-height: 49px; margin-top: 16px; }
+  .order-contact-zalo { min-height: 42px; margin-top: 4px; }
+  .order-contact-card .order-contact-note {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgb(214 187 139 / 23%);
+    font-size: 0.7rem;
+  }
+  .order-form-area { padding: 4px 2px 2px; }
+  .order-form-heading { margin-bottom: 17px; }
+  .order-form-heading h3 { font-size: 1.75rem; }
+}
+@media (max-width: 420px) {
+  .order-panel { padding: 12px; }
+  .order-contact-card { padding: 21px 17px 17px; }
+  .order-contact-card h3 { font-size: 1.65rem; }
+  .order-contact-number { font-size: 1.35rem; }
+  .order-contact-call { width: 100%; }
+  .order-form-area { padding: 3px 2px 0; }
+}
