@@ -136,7 +136,7 @@ const content: Record<Language, {
     orderGuide: {
       eyebrow: 'ĐẶT BÁNH CÙNG HOAN',
       title: 'Một ổ bánh ngon, bắt đầu từ một lời nhắn.',
-      description: 'Chọn dòng bánh, chia sẻ số lượng và ngày mong muốn nhận. Hoan sẽ trao đổi trực tiếp để xác nhận các chi tiết trước khi chốt đơn.'
+      description: 'Chọn dòng bánh, chia sẻ số lượng và ngày mong muốn nhận. Hoan sẽ trao đổi trực tiếp để xác nhận các chi tiết trước khi chốt đơn.',
       steps: [
         { number: '01', title: 'Chọn dòng bánh', description: 'Chọn loại bánh bạn muốn thưởng thức.' },
         { number: '02', title: 'Gửi yêu cầu', description: 'Điền số lượng, ngày mong muốn và ghi chú.' },
@@ -272,8 +272,8 @@ const content: Record<Language, {
     },
     orderGuide: {
       eyebrow: 'ORDER WITH HOAN',
-      title: 'A good loaf begins with a note.'
-      description: 'Choose your bread, share the quantity and preferred date. Hoan will get in touch to confirm the details before an order is finalised.'
+      title: 'A good loaf begins with a note.',
+      description: 'Choose your bread, share the quantity and preferred date. Hoan will get in touch to confirm the details before an order is finalised.',
       steps: [
         { number: '01', title: 'Choose your bread', description: 'Select the loaf you would like to enjoy.' },
         { number: '02', title: 'Send a request', description: 'Share the quantity, preferred date and a note.' },
