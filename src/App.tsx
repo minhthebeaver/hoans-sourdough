@@ -200,7 +200,7 @@ const content: Record<Language, {
       descriptionLine1: 'Bánh mì men tự nhiên làm thủ công.',
       descriptionLine2: 'Chậm rãi trong cách làm, trọn vẹn trong hương vị.',
       explore: 'KHÁM PHÁ', storyLink: 'Câu chuyện của Hoan', productsLink: 'Những dòng bánh', orderLink: 'Đặt bánh', craftLink: 'Nghệ thuật làm bánh', faqLink: 'Câu hỏi thường gặp',
-      contact: 'LIÊN HỆ', orderNote: 'Liên hệ đặt bánh.',
+      contact: 'LIÊN HỆ', orderNote: 'Trao đổi trực tiếp về dòng bánh và lịch nhận.',
       copyright: 'BẢO LƯU MỌI QUYỀN.', tagline: 'LÀM THỦ CÔNG · MEN TỰ NHIÊN · NƯỚNG MỚI',
     },
     accessibility: { brand: 'Hoan Sourdough - Trang chủ', logo: 'Logo Hoan’s Sourdough với chân dung Hoan đeo kính mát', menuOpen: 'Mở danh mục', menuClose: 'Đóng danh mục', language: 'Chọn ngôn ngữ', call: 'Gọi điện cho Hoan' },
@@ -337,7 +337,7 @@ const content: Record<Language, {
       descriptionLine1: 'Handcrafted, naturally leavened bread.',
       descriptionLine2: 'Slow in the making, full of flavour.',
       explore: 'EXPLORE', storyLink: 'Meet Hoan', productsLink: 'Our breads', orderLink: 'Order with Hoan', craftLink: 'The craft', faqLink: 'FAQs',
-      contact: 'CONTACT', orderNote: 'Order by phone.',
+      contact: 'CONTACT', orderNote: 'Ask Hoan about the breads and collection availability.',
       copyright: 'ALL RIGHTS RESERVED.', tagline: 'HANDCRAFTED · NATURAL STARTER · FRESHLY BAKED',
     },
     accessibility: { brand: 'Hoan Sourdough - Home', logo: 'Hoan’s Sourdough logo featuring Hoan in sunglasses', menuOpen: 'Open navigation', menuClose: 'Close navigation', language: 'Choose language', call: 'Call Hoan' },
@@ -637,7 +637,7 @@ export default function App() {
           </div>
           <div className="story-content" data-reveal="right">
             <Eyebrow>{t.story.eyebrow}</Eyebrow>
-            <h2>{t.story.titleLine}<br />{t.story.titleLead} <em>{t.story.titleEmphasis}</em></h2>
+            <h2>{t.story.titleLine}<br />{t.story.titleLead} <em><span className="story-title-phrase">{t.story.titleEmphasis}</span></em></h2>
             <p>{t.story.paragraphs[0]}</p>
             <p>{t.story.paragraphs[1]}</p>
             <blockquote>{t.story.quote}</blockquote>
@@ -801,21 +801,23 @@ export default function App() {
         <div className="footer-top">
           <div className="footer-brand" data-reveal="up">
             <img src="/images/hoans-logo-mascot.webp" alt={t.accessibility.logo} />
-            <p>{t.footer.descriptionLine1}<br />{t.footer.descriptionLine2}</p>
+            <div className="footer-brand-copy">
+              <p>{t.footer.descriptionLine1}<br />{t.footer.descriptionLine2}</p>
+              <a className="footer-order-link" href="#dat-banh">{t.footer.orderLink}<span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div>
+          <nav className="footer-column footer-explore" aria-label={t.footer.explore}>
             <h4>{t.footer.explore}</h4>
             <a href="#cau-chuyen">{t.footer.storyLink}</a>
             <a href="#san-pham">{t.footer.productsLink}</a>
             <a href="#nghe-thuat">{t.footer.craftLink}</a>
             <a href="#faq">{t.footer.faqLink}</a>
-            <a href="#dat-banh">{t.footer.orderLink}</a>
-          </div>
-          <div>
+          </nav>
+          <div className="footer-column footer-contact">
             <h4>{t.footer.contact}</h4>
             <a className="footer-phone" href={`tel:${PHONE}`}><PhoneIcon />+84 903 004 854</a>
-            <a href="https://zalo.me/84903004854" target="_blank" rel="noreferrer">Zalo của Hoan</a>
-            <span>{t.footer.orderNote}</span>
+            <a className="footer-zalo" href="https://zalo.me/84903004854" target="_blank" rel="noreferrer"><span>Zalo của Hoan</span><ExternalLinkIcon /></a>
+            <p className="footer-note">{t.footer.orderNote}</p>
           </div>
         </div>
         <div className="footer-bottom">

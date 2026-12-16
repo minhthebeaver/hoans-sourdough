@@ -2317,3 +2317,188 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a2763e; outline-offs
   .order-contact-call { width: 100%; }
   .order-form-area { padding: 3px 2px 0; }
 }
+
+
+/* Typography polish: avoid a stranded word and keep product notes visually balanced. */
+.story-title-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+.product-footnote {
+  width: 100%;
+  max-width: 1160px;
+  padding-inline: 12px;
+  text-wrap: pretty;
+  line-height: 1.75;
+}
+
+/* Footer refresh: clear brand, discovery and contact hierarchy. */
+.footer {
+  padding: 44px clamp(28px, 6.5vw, 112px) 22px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(170px, 0.7fr) minmax(230px, 0.8fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 84px);
+  padding-bottom: 39px;
+}
+.footer-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(18px, 2vw, 27px);
+}
+.footer-brand img {
+  flex: 0 0 auto;
+  width: 112px;
+  height: 118px;
+  object-fit: contain;
+  object-position: center;
+}
+.footer-brand-copy {
+  min-width: 0;
+  max-width: 370px;
+}
+.footer-brand-copy p {
+  margin: 0;
+  color: #d0c7b3;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+.footer-order-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 15px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgb(214 187 139 / 55%);
+  color: #e0c18a;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.footer-order-link:hover {
+  color: #fff0d1;
+  border-color: #fff0d1;
+}
+.footer-order-link span { font-size: 0.95rem; }
+.footer-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.footer-column h4 {
+  margin: 0 0 17px;
+  color: #d7b77a;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+}
+.footer-column > a {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  color: #d0c7b3;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-column > a:hover { color: #f4d69c; }
+.footer-contact .footer-phone { white-space: nowrap; }
+.footer-phone .phone-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+.footer-zalo .external-link-icon {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+}
+.footer-column .footer-note {
+  max-width: 255px;
+  margin: 3px 0 0;
+  color: #a9a18e;
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+.footer-bottom {
+  align-items: center;
+  gap: 22px;
+  padding-top: 17px;
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  letter-spacing: 0.07em;
+}
+.footer-bottom > span:last-child { text-align: right; }
+
+@media (max-width: 1050px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1.2fr) minmax(150px, 0.7fr) minmax(210px, 0.8fr);
+    gap: 28px;
+  }
+  .footer-brand img { width: 100px; height: 106px; }
+  .footer-brand-copy p { font-size: 0.8125rem; }
+}
+@media (max-width: 760px) {
+  .product-footnote {
+    max-width: 620px;
+    padding-inline: 4px;
+    text-wrap: pretty;
+    line-height: 1.8;
+  }
+  .footer { padding: 34px 6% 20px; }
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 28px 24px;
+    padding-bottom: 27px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+    gap: 21px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid rgb(255 255 255 / 13%);
+  }
+  .footer-brand img { width: 96px; height: 101px; }
+  .footer-brand-copy { max-width: 420px; }
+  .footer-brand-copy p { font-size: 0.8125rem; line-height: 1.8; }
+  .footer-order-link { margin-top: 12px; }
+  .footer-column h4 { margin-bottom: 13px; }
+  .footer-column > a { font-size: 0.8rem; margin-bottom: 9px; }
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 18px;
+    font-size: 0.65rem;
+  }
+  .footer-bottom > span:last-child { max-width: 45%; }
+}
+@media (max-width: 420px) {
+  .story-title-phrase { white-space: nowrap; }
+  .product-footnote { font-size: 0.75rem; }
+  .footer-top { grid-template-columns: 1fr; gap: 24px; }
+  .footer-brand { gap: 14px; padding-bottom: 20px; }
+  .footer-brand img { width: 82px; height: 88px; }
+  .footer-brand-copy p { font-size: 0.75rem; line-height: 1.75; }
+  .footer-order-link { margin-top: 9px; font-size: 0.7rem; }
+  .footer-column h4 { margin-bottom: 10px; }
+  .footer-column > a { margin-bottom: 8px; }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.625rem;
+    letter-spacing: 0.055em;
+  }
+  .footer-bottom > span:last-child { max-width: 100%; text-align: left; }
+}
